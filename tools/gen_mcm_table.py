@@ -9,6 +9,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import papyrus_mini
+
 NL = chr(10)
 PAGES = {"Activity": "ActivityPage", "Gameplay": "GameplayPage", "Quest": "QuestPage", "System": "SystemPage", "Tweaks": "TweaksPage"}
 
@@ -87,6 +90,24 @@ def build(src_path, pages):
                 o["disabledWhen"] = args[3 if kind == "Slider" else 2]
             opts.append(o)
         result["pages"][page] = opts
+    # programs: the page builders as statement trees, plus the string arrays NFF's menus index into
+    result["programs"] = {}
+    for page in pages:
+        fn = PAGES[page]
+        m = re.search(r"^Function %s\(\)(.*?)^EndFunction" % fn, text, re.M | re.S)
+        result["programs"][page] = papyrus_mini.parse_function(m.group(1).split(NL))
+    arrays = {}
+    mb = re.search(r"^Function mBuildArrays\(\)(.*?)^EndFunction", text, re.M | re.S)
+    for line in mb.group(1).split(NL):
+        line = papyrus_mini.strip_comment(line).strip()
+        mn = re.match(r"(\w+)\s*=\s*new\s+string\[(\d+)\]", line, re.I)
+        if mn:
+            arrays[mn.group(1)] = [""] * int(mn.group(2))
+            continue
+        me = re.match(r'(\w+)\[(\d+)\]\s*=\s*"([^"]*)"', line)
+        if me and me.group(1) in arrays and int(me.group(2)) < len(arrays[me.group(1)]):
+            arrays[me.group(1)][int(me.group(2))] = me.group(3)
+    result["arrays"] = arrays
     return result
 
 
