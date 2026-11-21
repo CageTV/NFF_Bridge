@@ -32,6 +32,7 @@ namespace Menu
 			changed |= Checkbox("Show NFF's message when someone joins", &cfg.notify);
 			SetNextItemWidth(260.0f);
 			changed |= SliderFloat("Seconds a follower must stay before it is imported", &cfg.delay, 1.0f, 15.0f, "%.0f");
+			changed |= Checkbox("Ask NFF's \"apply recommended tweak settings?\" for each new follower", &cfg.importPrompt);
 			changed |= Checkbox("Dry run (only write the log, import nobody)", &cfg.dryRun);
 			if (changed) {
 				Bridge::SaveConfig();

@@ -44,6 +44,12 @@ namespace Bridge
 			bool gaveUp{ false };
 		};
 
+		struct Signals
+		{
+			RE::TESFaction* current{ nullptr };
+			RE::TESFaction* hireling{ nullptr };
+		};
+		Signals                                     g_signals;
 		Config                                      g_cfg;
 		Rule                                        g_rule;
 		std::mutex                                  g_lock;
@@ -70,6 +76,7 @@ namespace Bridge
 			g_cfg.enabled = j.value("enabled", true);
 			g_cfg.notify = j.value("notify", true);
 			g_cfg.delay = std::clamp(j.value("delaySeconds", 3.0f), 1.0f, 30.0f);
+			g_cfg.importPrompt = j.value("importPrompt", false);
 			g_cfg.dryRun = j.value("dryRun", false);
 			for (const auto& e : j.value("excludePlugins", nlohmann::json::array())) {
 				g_cfg.excludePlugins.insert(Lower(e.get<std::string>()));
@@ -157,6 +164,15 @@ namespace Bridge
 			if (!g_controllerOk) {
 				return false;
 			}
+			// NFF's "apply recommended tweak settings?" box is governed by the controller's nwsShowImportSet (1 = ask, 0 = apply silently); NFF's MCM can reset it, so set it before each import
+			{
+				RE::BSTSmartPointer<RE::BSScript::Object> obj;
+				if (vm->FindBoundObject(handle, "nwsFollowerControllerScript", obj) && obj) {
+					if (auto* var = obj->GetProperty("nwsShowImportSet")) {
+						var->SetSInt(g_cfg.importPrompt ? 1 : 0);
+					}
+				}
+			}
 			RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
 			if (g_cfg.notify) {
 				// NFF's public entry: ImportAction(actor, 1, 2) with its own slot message
@@ -188,6 +204,22 @@ namespace Bridge
 				return;
 			}
 			std::unordered_map<RE::FormID, Seen> now;
+			// diagnostics: actors near you that carry a follower sign but are NOT player teammates (hirelings, faction-only followers): logged once, never imported
+			static std::unordered_set<RE::FormID> noted;
+			if (g_signals.current || g_signals.hireling) {
+				for (auto& h : lists->highActorHandles) {
+					auto* a = h.get().get();
+					if (!a || a->IsPlayerRef() || a->IsPlayerTeammate() || noted.count(a->GetFormID())) {
+						continue;
+					}
+					const bool cur = g_signals.current && a->IsInFaction(g_signals.current) && a->GetFactionRank(g_signals.current, false) >= 0;
+					const bool hire = g_signals.hireling && a->IsInFaction(g_signals.hireling) && a->GetFactionRank(g_signals.hireling, false) >= 0;
+					if (cur || hire) {
+						noted.insert(a->GetFormID());
+						SKSE::log::info("note: {} has a follower sign but is not a teammate (current-follower faction {}, hireling faction {}): not imported", Name(a), cur, hire);
+					}
+				}
+			}
 			const int                            need = static_cast<int>(std::ceil(g_cfg.delay));
 			for (auto& h : lists->highActorHandles) {
 				auto  ptr = h.get();
@@ -278,6 +310,7 @@ namespace Bridge
 		j["enabled"] = g_cfg.enabled;
 		j["notify"] = g_cfg.notify;
 		j["delaySeconds"] = g_cfg.delay;
+		j["importPrompt"] = g_cfg.importPrompt;
 		j["dryRun"] = g_cfg.dryRun;
 		j["excludePlugins"] = g_cfg.excludePlugins;
 		j["excludeNames"] = g_cfg.excludeNames;
@@ -303,6 +336,8 @@ namespace Bridge
 			SKSE::log::info("{} is not loaded: nothing to do", kNff);
 			return;
 		}
+		g_signals.current = dh->LookupForm<RE::TESFaction>(0x05C84E, "Skyrim.esm");
+		g_signals.hireling = dh->LookupForm<RE::TESFaction>(0x0BD738, "Skyrim.esm");
 		g_rule.controller = dh->LookupForm<RE::TESQuest>(0x00434F, kNff);
 		g_rule.importFac = dh->LookupForm<RE::TESFaction>(0x016EB1, kNff);
 		g_rule.followerFac = dh->LookupForm<RE::TESFaction>(0x016EB3, kNff);
