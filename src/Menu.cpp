@@ -7,6 +7,7 @@
 #include "PCH.h"
 #include "Menu.h"
 #include "Bridge.h"
+#include "Mcm.h"
 
 #include "SKSEMenuFramework.h"
 
@@ -72,6 +73,8 @@ namespace Menu
 		}
 		SKSEMenuFramework::SetSection("NFF Bridge");
 		SKSEMenuFramework::AddSectionItem("Overview", RenderOverview);
+		Mcm::Load();
+		Mcm::RegisterPages();
 		SKSE::log::info("Registered with SKSE Menu Framework {}", SKSEMenuFramework::GetMenuFrameworkVersion());
 	}
 }

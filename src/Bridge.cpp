@@ -6,6 +6,7 @@
  */
 #include "PCH.h"
 #include "Bridge.h"
+#include "Mcm.h"
 
 #include <nlohmann/json.hpp>
 
@@ -195,6 +196,7 @@ namespace Bridge
 
 		void Scan()
 		{
+			Mcm::Refresh();
 			if (!g_cfg.enabled) {
 				return;
 			}
