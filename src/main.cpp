@@ -6,6 +6,7 @@
  */
 #include "PCH.h"
 #include "Bridge.h"
+#include "Menu.h"
 
 namespace
 {
@@ -25,7 +26,9 @@ namespace
 
 	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
 	{
-		if (a_msg->type == SKSE::MessagingInterface::kDataLoaded) {
+		if (a_msg->type == SKSE::MessagingInterface::kPostLoad) {
+			Menu::Register();
+		} else if (a_msg->type == SKSE::MessagingInterface::kDataLoaded) {
 			try {
 				Bridge::Start();
 			} catch (const std::exception& e) {
@@ -39,7 +42,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("NFFBridge 0.0.1 (spike, read-only), game {}", REL::Module::get().version().string());
+	SKSE::log::info("NFFBridge 0.1.0, game {}", REL::Module::get().version().string());
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
 }
