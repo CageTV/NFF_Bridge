@@ -76,8 +76,8 @@ def build(src_path, pages):
             args = split_args(args_s)
             label = args[0]
             o = {"id": "%s[%d]" % (arr, idx), "type": kind.lower(), "header": header,
-                 "label": label.strip('"') if label.startswith('"') else None,
-                 "labelExpr": None if label.startswith('"') else label,
+                 "label": label[1:-1] if re.fullmatch(r'"[^"]*"', label) else None,
+                 "labelExpr": None if re.fullmatch(r'"[^"]*"', label) else label,
                  "conditional": depth_if > 0}
             if len(args) > 1:
                 o["value"] = classify(args[1])
