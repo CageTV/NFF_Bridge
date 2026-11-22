@@ -28,6 +28,9 @@ namespace Mcm
 			bool        header{ false };
 			std::string label, value;
 			bool        disabled{ false };
+			std::string id, kind, fmt;  // id = NFF's option id ("IDOptActivity[20]"); kind = toggle / slider / ...
+			bool        hasNum{ false };
+			double      num{ 0 };
 		};
 		struct Page
 		{
@@ -38,6 +41,10 @@ namespace Mcm
 		std::vector<Page>                            g_pages;
 		std::unordered_map<std::string, std::vector<std::string>> g_arrays;
 		std::unordered_map<std::string, std::string> g_text;
+		std::unordered_map<std::string, json>        g_actions;  // option id -> plain toggle/slider action (tools/gen_mcm_actions.py)
+		std::atomic<bool>                            g_allowEdit{ false };
+		std::string                                  g_editId;   // the slider being dragged (the ~1 s refresh must not snap it back)
+		float                                        g_editVal{ 0 };
 		std::mutex                                   g_lock;
 		std::atomic<int>                             g_viewed{ -100 };
 		std::atomic<int>                             g_ticks{ 0 };
@@ -359,6 +366,17 @@ namespace Mcm
 					const auto label = args.empty() ? Val{} : Eval(args[0], c);
 					r.label = label.k == Val::Str ? Translate(label.s) : "(depends on the game)";
 					const auto val = args.size() > 1 ? Eval(args[1], c) : Val{};
+					r.kind = kind;
+					if (s.contains("id") && s["id"].is_string()) {
+						r.id = s["id"].get<std::string>();
+					}
+					if (val.k == Val::Num) {
+						r.hasNum = true;
+						r.num = val.n;
+					}
+					if (kind == "slider" && args.size() > 2 && args[2].is_array() && args[2][0] == "str") {
+						r.fmt = args[2][1].get<std::string>();
+					}
 					const std::size_t disIdx = kind == "slider" ? 3 : 2;
 					if (args.size() > disIdx) {
 						const auto d = Eval(args[disIdx], c);
@@ -446,13 +464,122 @@ namespace Mcm
 			SKSE::log::info("NFF labels loaded: {}", g_text.size());
 		}
 
+		// ---- stage 1: apply a plain toggle / slider change (only options tools/gen_mcm_actions.py proved side-effect free)
+		bool WriteVariable(RE::BSScript::Variable* var, double v)
+		{
+			if (!var) {
+				return false;
+			}
+			if (var->IsBool()) {
+				var->SetBool(v != 0);
+			} else if (var->IsInt()) {
+				var->SetSInt(static_cast<std::int32_t>(v));
+			} else if (var->IsFloat()) {
+				var->SetFloat(static_cast<float>(v));
+			} else {
+				return false;
+			}
+			return true;
+		}
+
+		// game thread
+		bool ApplyNow(const std::string& id, double v)
+		{
+			const auto it = g_actions.find(id);
+			if (it == g_actions.end()) {
+				return false;
+			}
+			const auto& a = it->second;
+			const auto  act = a["act"].get<std::string>();
+			const auto  objName = a["object"].get<std::string>();
+			const auto  name = a["name"].get<std::string>();
+			if (a["type"] == "slider") {
+				v = std::clamp(v, a["min"].get<double>(), a["max"].get<double>());
+				if (act == "set" && a.value("int", false)) {
+					v = std::trunc(v);
+				}
+			} else {
+				v = v != 0 ? 1 : 0;
+			}
+			const auto ref = objName == "mcmScr" ? kSelf : (kObjects.contains(objName) ? kObjects.at(objName) : ObjRef{ 0, nullptr });
+			if (!ref.script) {
+				return false;
+			}
+			const auto obj = FindScript(ref);
+			if (!obj) {
+				SKSE::log::warn("edit {}: script {} not found", id, objName);
+				return false;
+			}
+			auto* var = obj->GetProperty(name);
+			if (!var) {
+				var = obj->GetVariable(name);
+			}
+			if (!var) {
+				SKSE::log::warn("edit {}: {}.{} not found", id, objName, name);
+				return false;
+			}
+			bool ok = false;
+			if (act == "flip" || act == "set") {
+				ok = WriteVariable(var, v);
+			} else if (act == "flipGlobal" || act == "setGlobal") {
+				auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+				auto* policy = vm ? vm->GetObjectHandlePolicy() : nullptr;
+				if (policy && var->IsObject() && var->GetObject()) {
+					auto* form = policy->GetObjectForHandle(RE::FormType::Global, var->GetObject()->GetHandle());
+					if (auto* g = form ? form->As<RE::TESGlobal>() : nullptr) {
+						g->value = static_cast<float>(v);
+						ok = true;
+					}
+				}
+			}
+			SKSE::log::info("edit {} ({}.{}) = {} : {}", id, objName, name, v, ok ? "applied" : "FAILED");
+			return ok;
+		}
+
+		void Apply(std::string id, double v)
+		{
+			SKSE::GetTaskInterface()->AddTask([id = std::move(id), v] {
+				ApplyNow(id, v);
+				for (auto& p : g_pages) {
+					RunPage(p);
+				}
+			});
+		}
+
+		// "{1} seconds" -> "%.1f seconds" (a % in the text is escaped)
+		std::string PrintfFormat(const std::string& fmt)
+		{
+			const auto esc = [](std::string s) {
+				std::string o;
+				for (char ch : s) {
+					o += ch;
+					if (ch == '%') {
+						o += '%';
+					}
+				}
+				return o;
+			};
+			const auto open = fmt.find('{');
+			const auto close = fmt.find('}');
+			if (open == std::string::npos || close == std::string::npos || close < open) {
+				return "%.1f";
+			}
+			const int decimals = std::clamp(std::atoi(fmt.substr(open + 1, close - open - 1).c_str()), 0, 4);
+			return esc(fmt.substr(0, open)) + "%." + std::to_string(decimals) + "f" + esc(fmt.substr(close + 1));
+		}
+
 		void RenderPage(std::size_t a_page)
 		{
 			g_viewed = g_ticks.load();
 			if (a_page >= g_pages.size()) {
 				return;
 			}
-			TextWrapped("Read-only mirror of NFF's own menu page: the values are worked out from NFF itself. Change them in NFF's SkyUI menu for now.");
+			TextWrapped("Mirror of NFF's own menu page: the values are worked out from NFF itself. Plain on/off switches and sliders can be changed here once you allow it below; "
+			            "everything else (menus, buttons, options that trigger an action) still has to be changed in NFF's SkyUI menu.");
+			bool allow = g_allowEdit.load();
+			if (Checkbox("Allow changes from this menu (on/off switches and sliders that need no extra action)", &allow)) {
+				g_allowEdit = allow;
+			}
 			std::lock_guard lk(g_lock);
 			if (BeginTable("##opts", 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp, ImVec2(0.0f, std::max(200.0f, GetContentRegionAvail().y - 10.0f)))) {
 				TableSetupScrollFreeze(0, 1);
@@ -472,7 +599,29 @@ namespace Mcm
 						TextUnformatted(r.label.c_str());
 					}
 					TableSetColumnIndex(1);
-					if (r.disabled) {
+					const auto act = (g_allowEdit.load() && !r.disabled && r.hasNum && !r.id.empty()) ? g_actions.find(r.id) : g_actions.end();
+					if (act != g_actions.end() && act->second["type"] == r.kind) {
+						const std::string wid = "##" + r.id;
+						if (r.kind == "toggle") {
+							bool on = r.num != 0;
+							if (Checkbox(wid.c_str(), &on)) {
+								Apply(r.id, on ? 1 : 0);
+							}
+						} else {
+							const double lo = act->second["min"].get<double>(), hi = act->second["max"].get<double>(), step = act->second["step"].get<double>();
+							float        v = g_editId == r.id ? g_editVal : static_cast<float>(r.num);
+							SetNextItemWidth(-1.0f);
+							if (SliderFloat(wid.c_str(), &v, static_cast<float>(lo), static_cast<float>(hi), PrintfFormat(r.fmt).c_str())) {
+								g_editId = r.id;
+								g_editVal = v;
+							}
+							if (IsItemDeactivatedAfterEdit()) {
+								double snapped = step > 0 ? lo + std::round((g_editVal - lo) / step) * step : g_editVal;
+								Apply(r.id, std::clamp(snapped, lo, hi));
+								g_editId.clear();
+							}
+						}
+					} else if (r.disabled) {
 						TextDisabled("%s", r.value.c_str());
 					} else {
 						TextUnformatted(r.value.c_str());
@@ -514,6 +663,11 @@ namespace Mcm
 		if (j.contains("arrays")) {
 			for (const auto& [name, arr] : j["arrays"].items()) {
 				g_arrays[name] = arr.get<std::vector<std::string>>();
+			}
+		}
+		if (j.contains("actions")) {
+			for (const auto& [id, a] : j["actions"].items()) {
+				g_actions[id] = a;
 			}
 		}
 		LoadTranslation();
