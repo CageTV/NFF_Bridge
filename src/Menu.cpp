@@ -35,6 +35,15 @@ namespace Menu
 			changed |= SliderFloat("Seconds a follower must stay before it is imported", &cfg.delay, 1.0f, 15.0f, "%.0f");
 			changed |= Checkbox("Ask NFF's \"apply recommended tweak settings?\" for each new follower", &cfg.importPrompt);
 			changed |= Checkbox("Dry run (only write the log, import nobody)", &cfg.dryRun);
+			changed |= Checkbox("Spot followers that run their own follower system (Recorder, Lucien, Anna's NPCs, Inigo ...)", &cfg.detectFrameworks);
+			if (cfg.detectFrameworks) {
+				bool leave = cfg.frameworkMode == "skip";
+				if (Checkbox("   leave those alone (off = import them with NFF's recommended tweaks, without asking)", &leave)) {
+					cfg.frameworkMode = leave ? "skip" : "safe";
+					changed = true;
+				}
+				changed |= Checkbox("   put their Aggression / Assistance / Confidence / Morality back after the import", &cfg.restoreTraits);
+			}
 			if (changed) {
 				Bridge::SaveConfig();
 			}

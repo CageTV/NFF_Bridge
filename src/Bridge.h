@@ -18,6 +18,10 @@ namespace Bridge
 		bool                  dryRun = false;     // only log what would be imported
 		std::set<std::string> excludePlugins;     // plugin file names (lower case) whose NPCs are never imported
 		std::set<std::string> excludeNames;       // NPC names (lower case, exact) that are never imported
+		bool                  detectFrameworks = true;  // spot followers that run their own follower system (Recorder, Lucien, Anna's NPCs, Inigo ...)
+		std::string           frameworkMode = "safe";  // what to do with them: safe = import with NFF's recommended tweaks and their traits kept, skip = leave alone, full = treat like any other
+		bool                  restoreTraits = true;     // after an import put Aggression/Assistance/Confidence/Morality back to what the mod set
+		std::set<std::string> frameworkPlugins;         // plugin names (lower case) known to run their own follower system, even if no signal is seen
 	};
 
 	// one follower seen near the player (for the menu page)

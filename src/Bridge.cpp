@@ -31,6 +31,7 @@ namespace Bridge
 			RE::TESFaction*  followerFac{ nullptr };
 			RE::TESFaction*  f212A1E{ nullptr };
 			RE::TESFaction*  noImport{ nullptr };
+		RE::TESFaction*  multIgnore{ nullptr };
 			RE::TESForm*     ignoreToken{ nullptr };
 			RE::BGSListForm* exclude{ nullptr };
 			RE::BGSKeyword*  dragon{ nullptr };
@@ -65,6 +66,7 @@ namespace Bridge
 		void LoadConfig()
 		{
 			g_cfg = Config{};
+		g_cfg.frameworkPlugins = { "recorder follower base.esp", "lucien.esp", "annanpcs.esp", "inigo.esp" };
 			std::ifstream in(Dir() / "config.json");
 			if (!in) {
 				return;
@@ -79,6 +81,19 @@ namespace Bridge
 			g_cfg.delay = std::clamp(j.value("delaySeconds", 3.0f), 1.0f, 30.0f);
 			g_cfg.importPrompt = j.value("importPrompt", false);
 			g_cfg.dryRun = j.value("dryRun", false);
+		g_cfg.detectFrameworks = j.value("detectFrameworks", true);
+		g_cfg.frameworkMode = Lower(j.value("frameworkMode", std::string("safe")));
+		if (g_cfg.frameworkMode != "safe" && g_cfg.frameworkMode != "skip" && g_cfg.frameworkMode != "full") {
+			g_cfg.frameworkMode = "safe";
+		}
+		g_cfg.restoreTraits = j.value("restoreTraits", true);
+		g_cfg.frameworkPlugins = { "recorder follower base.esp", "lucien.esp", "annanpcs.esp", "inigo.esp" };
+		if (j.contains("frameworkPlugins")) {
+			g_cfg.frameworkPlugins.clear();
+			for (const auto& e : j["frameworkPlugins"]) {
+				g_cfg.frameworkPlugins.insert(Lower(e.get<std::string>()));
+			}
+		}
 			for (const auto& e : j.value("excludePlugins", nlohmann::json::array())) {
 				g_cfg.excludePlugins.insert(Lower(e.get<std::string>()));
 			}
@@ -91,6 +106,133 @@ namespace Bridge
 		{
 			const auto* n = a->GetName();
 			return std::format("{} [{:08X}]", n ? n : "?", a->GetFormID());
+		}
+
+				// ---- followers that run their own follower system ("own framework")
+		enum class Mode { Full, Safe, Skip };
+		struct Compat
+		{
+			Mode        mode{ Mode::Full };
+			std::string why;
+		};
+
+		bool IsVanillaOrNff(const std::string& file)
+		{
+			static const std::set<std::string> kMasters = { "skyrim.esm", "update.esm", "dawnguard.esm", "hearthfires.esm", "dragonborn.esm", "nwsfollowerframework.esp" };
+			const auto l = Lower(file);
+			return kMasters.count(l) || (l.rfind("cc", 0) == 0 && l.size() > 3 && l.find(".esm") != std::string::npos);
+		}
+
+		bool Has(const std::string& hay, const char* needle) { return hay.find(needle) != std::string::npos; }
+
+		// What shows that this teammate belongs to a follower system of its own: (1) the plugin is on the known list; (2) at run time the actor sits in a
+		// reference alias of a quest from some other mod whose name or alias name speaks of a follower / companion / hireling. A vanilla or NFF quest does not count.
+		Compat Classify(RE::Actor* a)
+		{
+			Compat c;
+			if (!g_cfg.detectFrameworks) {
+				return c;
+			}
+			std::string signal;
+			if (const auto* base = a->GetActorBase(); base && base->GetFile(0)) {
+				const auto file = std::string(base->GetFile(0)->GetFilename());
+				if (g_cfg.frameworkPlugins.count(Lower(file))) {
+					signal = "its mod (" + file + ") is on the known list";
+				}
+			}
+			if (signal.empty()) {
+				if (auto* ex = a->extraList.GetByType<RE::ExtraAliasInstanceArray>()) {
+					RE::BSReadLockGuard lk(ex->lock);
+					for (auto* d : ex->aliases) {
+						if (!d || !d->quest || !d->alias) {
+							continue;
+						}
+						const auto* qf = d->quest->GetFile(0);
+						const std::string qfile = qf ? std::string(qf->GetFilename()) : std::string();
+						if (qfile.empty() || IsVanillaOrNff(qfile)) {
+							continue;
+						}
+						const char*       eid = d->quest->GetFormEditorID();
+						const std::string q = Lower(eid ? eid : "");
+						const std::string an = Lower(d->alias->aliasName.c_str());
+						for (const char* k : { "follow", "companion", "hireling" }) {
+							if (Has(q, k) || Has(an, k)) {
+								signal = std::format("it fills alias '{}' of quest '{}' ({})", d->alias->aliasName.c_str(), eid ? eid : "?", qfile);
+								break;
+							}
+						}
+						if (!signal.empty()) {
+							break;
+						}
+					}
+				}
+			}
+			if (signal.empty()) {
+				return c;
+			}
+			c.why = signal;
+			c.mode = g_cfg.frameworkMode == "skip" ? Mode::Skip : g_cfg.frameworkMode == "full" ? Mode::Full : Mode::Safe;
+			return c;
+		}
+
+		// the four traits NFF's SetTweaks overwrites on every imported follower (and clamps: Aggression to 0..1)
+		struct Traits
+		{
+			float aggr{ 0 }, assist{ 0 }, conf{ 0 }, moral{ 0 };
+		};
+		RE::TESFaction *g_facAggr{ nullptr }, *g_facAssist{ nullptr }, *g_facConf{ nullptr }, *g_facMoral{ nullptr };  // NFF's trait factions (rank = the trait NFF set)
+		std::unordered_map<RE::FormID, Traits>  g_traits;  // before the import
+		std::unordered_map<RE::FormID, int>     g_post;    // seconds since the import call, for the trait pass
+
+		Traits ReadTraits(RE::Actor* a)
+		{
+			auto*  o = a->AsActorValueOwner();
+			Traits t;
+			t.aggr = o->GetActorValue(RE::ActorValue::kAggression);
+			t.assist = o->GetActorValue(RE::ActorValue::kAssistance);
+			t.conf = o->GetActorValue(RE::ActorValue::kConfidence);
+			t.moral = o->GetActorValue(RE::ActorValue::kMorality);
+			return t;
+		}
+
+		// before the call: remember the traits, and keep NFF from scaling this follower's damage
+		void PrepareSafe(RE::Actor* a)
+		{
+			const auto id = a->GetFormID();
+			if (!g_traits.count(id)) {
+				g_traits[id] = ReadTraits(a);
+				const auto& t = g_traits[id];
+				SKSE::log::info("compat: {} traits before the import: aggression {}, assistance {}, confidence {}, morality {}", Name(a), t.aggr, t.assist, t.conf, t.moral);
+			}
+			if (g_rule.multIgnore && !a->IsInFaction(g_rule.multIgnore)) {
+				a->AddToFaction(g_rule.multIgnore, 0);
+			}
+			g_post[id] = 0;
+		}
+
+		// NFF's "recommended tweaks" for an import run BEFORE its SetTweaks, which then overwrites the traits again. Put them back, in the actor and in NFF's own trait factions.
+		void RestoreTraits(RE::Actor* a, const char* when)
+		{
+			const auto it = g_traits.find(a->GetFormID());
+			if (it == g_traits.end() || !g_cfg.restoreTraits) {
+				return;
+			}
+			const auto& t = it->second;
+			auto*       o = a->AsActorValueOwner();
+			const auto  now = ReadTraits(a);
+			const auto  fix = [&](RE::ActorValue av, float was, float cur, RE::TESFaction* fac, int maxRank, const char* name) {
+				if (cur != was) {
+					o->SetActorValue(av, was);
+					SKSE::log::info("compat: {} {}: {} was {} -> back to {}", Name(a), when, name, cur, was);
+				}
+				if (fac && a->IsInFaction(fac)) {
+					a->AddToFaction(fac, static_cast<std::int8_t>(std::clamp(static_cast<int>(was), 0, maxRank)));
+				}
+			};
+			fix(RE::ActorValue::kAggression, t.aggr, now.aggr, g_facAggr, 1, "aggression");
+			fix(RE::ActorValue::kAssistance, t.assist, now.assist, g_facAssist, 2, "assistance");
+			fix(RE::ActorValue::kConfidence, t.conf, now.conf, g_facConf, 4, "confidence");
+			fix(RE::ActorValue::kMorality, t.moral, now.moral, g_facMoral, 3, "morality");
 		}
 
 		// the verdict for one teammate: empty = would be imported
@@ -141,6 +283,9 @@ namespace Bridge
 					return "on your exclude list";
 				}
 			}
+			if (const auto c = Classify(a); c.mode == Mode::Skip) {
+				return "runs its own follower system (" + c.why + "); left alone as set in frameworkMode";
+			}
 			return {};
 		}
 
@@ -165,12 +310,18 @@ namespace Bridge
 			if (!g_controllerOk) {
 				return false;
 			}
+			const auto cls = Classify(a);
+			const bool safe = cls.mode == Mode::Safe;
+			if (safe) {
+				SKSE::log::info("compat: {} runs its own follower system ({}): safe import (NFF's recommended tweaks without asking, traits kept)", Name(a), cls.why);
+				PrepareSafe(a);
+			}
 			// NFF's "apply recommended tweak settings?" box is governed by the controller's nwsShowImportSet (1 = ask, 0 = apply silently); NFF's MCM can reset it, so set it before each import
 			{
 				RE::BSTSmartPointer<RE::BSScript::Object> obj;
 				if (vm->FindBoundObject(handle, "nwsFollowerControllerScript", obj) && obj) {
 					if (auto* var = obj->GetProperty("nwsShowImportSet")) {
-						var->SetSInt(g_cfg.importPrompt ? 1 : 0);
+						var->SetSInt(g_cfg.importPrompt && !safe ? 1 : 0);
 					}
 				}
 			}
@@ -206,6 +357,19 @@ namespace Bridge
 				return;
 			}
 			std::unordered_map<RE::FormID, Seen> now;
+			// the trait pass: NFF finishes its import a few seconds after the call, and its SetTweaks overwrites the traits last
+			for (auto it = g_post.begin(); it != g_post.end();) {
+				const int secs = ++it->second;
+				auto*     pa = RE::TESForm::LookupByID<RE::Actor>(it->first);
+				if (!pa) {
+					it = g_post.erase(it);
+					continue;
+				}
+				if (secs == 8 || secs == 25) {
+					RestoreTraits(pa, secs == 8 ? "8 s after the import" : "25 s after the import");
+				}
+				it = secs >= 25 ? g_post.erase(it) : std::next(it);
+			}
 			// diagnostics: actors near you that carry a follower sign but are NOT player teammates (hirelings, faction-only followers): logged once, never imported
 			static std::unordered_set<RE::FormID> noted;
 			if (g_signals.current || g_signals.hireling) {
@@ -273,8 +437,9 @@ namespace Bridge
 					} else if (pl->IsInCombat()) {
 						s.state = "waiting: you are in combat";
 					} else if (g_cfg.dryRun) {
-						s.state = "would be imported (dry run)";
-						Log(id, a, "would import (dry run)");
+						const auto cls = Classify(a);
+						s.state = cls.mode == Mode::Safe ? "would be imported safely (dry run)" : "would be imported (dry run)";
+						Log(id, a, cls.mode == Mode::Safe ? "would import safely (dry run): " + cls.why : "would import (dry run)");
 					} else if (CallImport(a)) {
 						pend.attempts = 1;
 						pend.sinceCall = 0;
@@ -314,6 +479,10 @@ namespace Bridge
 		j["delaySeconds"] = g_cfg.delay;
 		j["importPrompt"] = g_cfg.importPrompt;
 		j["dryRun"] = g_cfg.dryRun;
+	j["detectFrameworks"] = g_cfg.detectFrameworks;
+	j["frameworkMode"] = g_cfg.frameworkMode;
+	j["restoreTraits"] = g_cfg.restoreTraits;
+	j["frameworkPlugins"] = g_cfg.frameworkPlugins;
 		j["excludePlugins"] = g_cfg.excludePlugins;
 		j["excludeNames"] = g_cfg.excludeNames;
 		std::ofstream out(Dir() / "config.json");
@@ -345,6 +514,11 @@ namespace Bridge
 		g_rule.followerFac = dh->LookupForm<RE::TESFaction>(0x016EB3, kNff);
 		g_rule.f212A1E = dh->LookupForm<RE::TESFaction>(0x212A1E, kNff);
 		g_rule.noImport = dh->LookupForm<RE::TESFaction>(0x5C4445, kNff);
+		g_rule.multIgnore = dh->LookupForm<RE::TESFaction>(0x578526, kNff);
+		g_facAggr = dh->LookupForm<RE::TESFaction>(0x081748, kNff);
+		g_facAssist = dh->LookupForm<RE::TESFaction>(0x081749, kNff);
+		g_facConf = dh->LookupForm<RE::TESFaction>(0x08174A, kNff);
+		g_facMoral = dh->LookupForm<RE::TESFaction>(0x08174B, kNff);
 		g_rule.ignoreToken = dh->LookupForm(0x1CFC8D, kNff);
 		g_rule.exclude = dh->LookupForm<RE::BGSListForm>(0x1E11BF, kNff);
 		g_rule.dragon = dh->LookupForm<RE::BGSKeyword>(0x035D59, "Skyrim.esm");
