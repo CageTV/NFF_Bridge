@@ -1,0 +1,174 @@
+{
+ "format": 1,
+ "generator": "scan_followers.py",
+ "entries": [
+  {
+   "plugin": "Inigo.esp",
+   "id": "000D62",
+   "edid": "Inigounique",
+   "name": "Inigo",
+   "tier": "SEED",
+   "why": "hand-written seed"
+  },
+  {
+   "plugin": "KW-Kaidan.esp",
+   "id": "002F9A",
+   "edid": "KW_Kaidan",
+   "name": "Kaidan",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "Lucien.esp",
+   "id": "005900",
+   "edid": "JRLucien",
+   "name": "Lucien Flavius",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "Recorder Follower Base.esp",
+   "id": "000D70",
+   "edid": "0_Recorder",
+   "name": "Recorder",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "Recorder Follower Base.esp",
+   "id": "0261FF",
+   "edid": "0_RecorderPastVersion",
+   "name": "Recorder",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "id": "0988FD",
+   "edid": "FA01Bigpig",
+   "name": "Bigpig",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "id": "1C3BFE",
+   "edid": "FA01BigpigWereboar",
+   "name": "Bigpig",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "id": "19117A",
+   "edid": "FA01HircineVoice",
+   "name": "Bigpig",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "id": "005900",
+   "edid": "FA01RedcapFollower",
+   "name": "Redcap",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "id": "4E922F",
+   "edid": "FA01RedcapOnBigpig",
+   "name": "Redcap",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  },
+  {
+   "plugin": "Rigmor.esp",
+   "id": "000D62",
+   "edid": "Rigmor_NPC",
+   "name": "Rigmor",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "id": "2FEC2E",
+   "edid": "RigmorRoC01",
+   "name": "Rigmor",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "id": "2FEC2D",
+   "edid": "RigmorRoC02",
+   "name": "Rigmor",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "id": "00AA7B",
+   "edid": "RigmorRoC03",
+   "name": "Rigmor",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "id": "0473B1",
+   "edid": "RigmorRoC03Pregnant",
+   "name": "Rigmor",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "id": "5CA027",
+   "edid": "RigmorRoseRoC",
+   "name": "Rose",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "SofiaFollower.esp",
+   "id": "0012C4",
+   "edid": "JJSofiaFollower",
+   "name": "Sofia",
+   "tier": "A2",
+   "why": "own recruit script, no follower faction"
+  },
+  {
+   "plugin": "018Auri.esp",
+   "id": "000D63",
+   "edid": "018Auri",
+   "name": "Auri",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "002Willow.esp",
+   "id": "00AA1A",
+   "edid": "02W_WillowFollower",
+   "name": "Willow",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "id": "00AA00",
+   "edid": "BPUFXelzaz",
+   "name": "Xelzaz",
+   "tier": "A",
+   "why": "own recruit script + follower faction"
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "id": "54E584",
+   "edid": "BPUFXelzazGhost",
+   "name": "Xelzaz",
+   "tier": "ALT",
+   "why": "other form of a flagged NPC"
+  }
+ ]
+}

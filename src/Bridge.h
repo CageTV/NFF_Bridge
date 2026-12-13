@@ -22,12 +22,15 @@ namespace Bridge
 		std::string           frameworkMode = "safe";  // what to do with them: safe = import with NFF's recommended tweaks and their traits kept, skip = leave alone, full = treat like any other
 		bool                  restoreTraits = true;     // after an import put Aggression/Assistance/Confidence/Morality back to what the mod set
 		std::set<std::string> frameworkPlugins;         // plugin names (lower case) known to run their own follower system, even if no signal is seen
+		bool                  autoToken = false;        // give NFF's ignore token to the NPCs on the token list (autotoken.json + autotoken_user.json); opt-in
+		bool                  autoLearn = false;        // a follower spotted running its own system is added to your token list (needs autoToken)
 	};
 
 	// one follower seen near the player (for the menu page)
 	struct Seen
 	{
-		std::string name, plugin, state;
+		std::string   name, plugin, state;
+		std::uint32_t localId{ 0 };
 	};
 
 	Config&           Cfg();

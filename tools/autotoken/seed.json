@@ -1,0 +1,5 @@
+{"_note": "hand-written: followers whose own follower system leaves no static trace. plugin + NPC EditorID.",
+ "npcs": [
+  {"plugin": "Inigo.esp", "edid": "Inigounique", "why": "own quest alias + own follow script, but no follower faction and no SetPlayerTeammate in a follow-named script"},
+  {"plugin": "SofiaFollower.esp", "edid": "JJSofiaFollower", "why": "backup: own AI, no teammate call; also caught by the no-faction rule"}
+ ]}

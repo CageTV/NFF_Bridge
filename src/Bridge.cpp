@@ -7,6 +7,7 @@
 #include "PCH.h"
 #include "Bridge.h"
 #include "Mcm.h"
+#include "AutoToken.h"
 
 #include <nlohmann/json.hpp>
 
@@ -87,6 +88,8 @@ namespace Bridge
 			g_cfg.frameworkMode = "safe";
 		}
 		g_cfg.restoreTraits = j.value("restoreTraits", true);
+		g_cfg.autoToken = j.value("autoToken", false);
+		g_cfg.autoLearn = j.value("autoLearn", false);
 		g_cfg.frameworkPlugins = { "recorder follower base.esp", "lucien.esp", "annanpcs.esp", "inigo.esp" };
 		if (j.contains("frameworkPlugins")) {
 			g_cfg.frameworkPlugins.clear();
@@ -356,6 +359,11 @@ namespace Bridge
 			if (!pl || !lists || !pl->Is3DLoaded()) {
 				return;
 			}
+			if (auto* cp = RE::CrosshairPickData::GetSingleton()) {
+				if (auto ref = cp->target.get()) {
+					AutoToken::NoteLook(ref->As<RE::Actor>());
+				}
+			}
 			std::unordered_map<RE::FormID, Seen> now;
 			// the trait pass: NFF finishes its import a few seconds after the call, and its SetTweaks overwrites the traits last
 			for (auto it = g_post.begin(); it != g_post.end();) {
@@ -393,11 +401,18 @@ namespace Bridge
 				if (!a || !a->IsPlayerTeammate()) {
 					continue;
 				}
+				// a follower that runs its own system and is not on the token list yet: learn it (opt-in); the token then keeps NFF and this watcher away from it
+				if (g_cfg.autoToken && g_cfg.autoLearn) {
+					if (const auto c = Classify(a); !c.why.empty()) {
+						AutoToken::Learn(a, c.why);
+					}
+				}
 				const auto id = a->GetFormID();
 				Seen       s;
 				s.name = a->GetName() ? a->GetName() : "?";
 				if (const auto* base = a->GetActorBase(); base && base->GetFile(0)) {
 					s.plugin = std::string(base->GetFile(0)->GetFilename());
+					s.localId = AutoToken::LocalId(base);
 				}
 				const auto v = Verdict(a);
 				int&       secs = g_seconds[id];
@@ -482,6 +497,8 @@ namespace Bridge
 	j["detectFrameworks"] = g_cfg.detectFrameworks;
 	j["frameworkMode"] = g_cfg.frameworkMode;
 	j["restoreTraits"] = g_cfg.restoreTraits;
+	j["autoToken"] = g_cfg.autoToken;
+	j["autoLearn"] = g_cfg.autoLearn;
 	j["frameworkPlugins"] = g_cfg.frameworkPlugins;
 		j["excludePlugins"] = g_cfg.excludePlugins;
 		j["excludeNames"] = g_cfg.excludeNames;
@@ -526,6 +543,7 @@ namespace Bridge
 		SKSE::log::info("NFF records: controller {} import {} follower {} 212A1E {} noImport {} token {} exclude {} dragon-kw {} npc-kw {}", !!g_rule.controller, !!g_rule.importFac, !!g_rule.followerFac,
 			!!g_rule.f212A1E, !!g_rule.noImport, !!g_rule.ignoreToken, !!g_rule.exclude, !!g_rule.dragon, !!g_rule.npcKw);
 		g_rule.ok = g_rule.controller && g_rule.importFac && g_rule.followerFac && g_rule.noImport;
+		AutoToken::Init(g_rule.ignoreToken);
 		if (!g_rule.ok) {
 			SKSE::log::error("NFF's records were not found (another NFF version?): the watcher is not started");
 			return;
