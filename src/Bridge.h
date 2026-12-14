@@ -23,6 +23,7 @@ namespace Bridge
 		bool                  restoreTraits = true;     // after an import put Aggression/Assistance/Confidence/Morality back to what the mod set
 		std::set<std::string> frameworkPlugins;         // plugin names (lower case) known to run their own follower system, even if no signal is seen
 		bool                  autoToken = false;        // give NFF's ignore token to the NPCs on the token list (autotoken.json + autotoken_user.json); opt-in
+		std::string           language = "auto";        // language of the pages: auto = the Windows language, or a code (de, fr, es ...) with a lang/<code>.json
 		bool                  autoLearn = false;        // a follower spotted running its own system is added to your token list (needs autoToken)
 	};
 

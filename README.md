@@ -44,6 +44,12 @@ NFF Bridge only imports teammates it finds near you. It leaves alone: the player
 
 An actor counts as one when its plugin is on `frameworkPlugins`, or when it fills an alias whose quest or alias name speaks of a follower, companion or hireling, **and** that quest comes from the same plugin that defines the actor. In `safe` mode they are imported with NFF's recommended tweaks, and 8 and 25 seconds later the four traits are put back (NFF's tweak step otherwise overwrites them). The log lines start with `compat:`.
 
+## Language
+
+The menu pages follow the language of Windows when a file for it is installed, or the language you pick in the **Language** box at the bottom of the Overview page (saved as `language` in `config.json`). Included: German, French, Spanish, Italian, Polish, Russian, Czech, Japanese and Chinese, as an optional "Menu language" step of the installer (or copy the files into `Data/SKSE/Plugins/NFFBridge/lang/`). The translations are machine-made; corrections are welcome. A missing text stays English. The four **NFF:** pages show NFF's own text from your NFF install and are not translated.
+
+To add a language or correct one: copy `lang/_template.json` to `lang/<code>.json` (any code, for example `pt`), set `name`, and fill in `strings` (whole texts) and `phrases` (parts of the status texts). Japanese, Chinese, Korean and Russian need the matching font switched on in `Data/SKSE/Plugins/SKSEMenuFramework.ini`, section `[Fonts]` (`EnableJapanese`, `EnableChinese`, `EnableKorean`, `EnableCyrillic` = true); the page tells you when it is missing.
+
 ## The ignore token
 
 NFF skips any actor that carries its *ignore token*, an invisible item. The **Ignore token** page gives that token to the NPCs on a list. The effect: NFF's import dialogue is not offered for them and NFF Bridge does not import them, so the follower mod's own system runs alone.
@@ -64,7 +70,7 @@ The pages **NFF: Activity, NFF: Gameplay, NFF: Interaction and NFF: System** mir
 ## Files
 
 - `Data/SKSE/Plugins/NFFBridge.dll`
-- `Data/SKSE/Plugins/NFFBridge/autotoken.json`, `mcm_table.json`
+- `Data/SKSE/Plugins/NFFBridge/autotoken.json`, `mcm_table.json`, `lang/` (the optional translations and `_template.json`)
 - Created by the mod: `config.json`, `autotoken_user.json` in the same folder, and `NFFBridge.log` in the SKSE log folder (`Documents/My Games/Skyrim Special Edition/SKSE`).
 
 Uninstall: remove the mod and the files above. If you used the ignore token, untick the option and play for a moment first, so the token is taken off the characters.

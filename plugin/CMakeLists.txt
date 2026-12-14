@@ -12,6 +12,7 @@ add_commonlibsse_plugin(${PROJECT_NAME} NAME "NFFBridge" AUTHOR "CageTV" SOURCES
     ../src/Menu.cpp
     ../src/Mcm.cpp
     ../src/AutoToken.cpp
+    ../src/Lang.cpp
 )
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)

@@ -17,6 +17,9 @@ FILES = [  # (source, path inside the zip)
     (NEW, "new/SKSE/Plugins/NFFBridge.dll"),
     (OLD, "older/SKSE/Plugins/NFFBridge.dll"),
 ]
+for code in ["de", "fr", "es", "it", "pl", "ru", "cs", "ja", "zh"]:  # optional "Menu language" step; run tools/gen_lang.py first
+    FILES.append((os.path.join(ROOT, f"lang-src/{code}.json"), f"lang-{code}/SKSE/Plugins/NFFBridge/lang/{code}.json"))
+FILES.append((os.path.join(ROOT, "lang-src/_template.json"), "core/SKSE/Plugins/NFFBridge/lang/_template.json"))
 out_dir = os.path.join(ROOT, "release")
 os.makedirs(out_dir, exist_ok=True)
 zp = os.path.join(out_dir, f"NFF Bridge {VERSION}.zip")

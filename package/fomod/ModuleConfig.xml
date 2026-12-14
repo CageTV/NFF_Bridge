@@ -24,5 +24,58 @@
         </group>
       </optionalFileGroups>
     </installStep>
+    <installStep name="Menu language">
+      <optionalFileGroups order="Explicit">
+        <group name="Language of the menu pages (optional)" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Deutsch (German)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome.</description>
+              <files><folder source="lang-de" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="Français (French)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome.</description>
+              <files><folder source="lang-fr" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="Español (Spanish)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome.</description>
+              <files><folder source="lang-es" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="Italiano (Italian)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome.</description>
+              <files><folder source="lang-it" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="Polski (Polish)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome.</description>
+              <files><folder source="lang-pl" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="Русский (Russian)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome. Needs the matching font in SKSE Menu Framework (see README).</description>
+              <files><folder source="lang-ru" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="Čeština (Czech)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome.</description>
+              <files><folder source="lang-cs" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="日本語 (Japanese)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome. Needs the matching font in SKSE Menu Framework (see README).</description>
+              <files><folder source="lang-ja" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+            <plugin name="中文 (Chinese)">
+              <description>Menu pages of NFF Bridge in this language. Machine-made translation; corrections are welcome. Needs the matching font in SKSE Menu Framework (see README).</description>
+              <files><folder source="lang-zh" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
   </installSteps>
 </config>
