@@ -1,0 +1,5 @@
+<fomod>
+  <Name>NFF Bridge</Name>
+  <Version>1.0.0</Version>
+  <Description>An SKSE add-on for Nether's Follower Framework: imports followers of other mods automatically, handles followers that run their own system (safe import or NFF's ignore token), and adds menu pages. Needs NFF.</Description>
+</fomod>

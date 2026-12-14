@@ -110,7 +110,7 @@ namespace Menu
 				const auto rows = AutoToken::Rows();
 				std::set<std::string> listed;
 				for (const auto& r : rows) {
-					listed.insert(Low(r.plugin) + ":" + std::to_string(r.id));
+					listed.insert(r.uid);
 				}
 				const auto look = AutoToken::LastLook();
 				if (look.valid && !look.listed) {
@@ -127,7 +127,7 @@ namespace Menu
 				bool       any = false;
 				for (size_t i = 0; i < seen.size(); ++i) {
 					const auto& f = seen[i];
-					if (f.plugin.empty() || !f.localId || listed.count(Low(f.plugin) + ":" + std::to_string(f.localId))) {
+					if (f.plugin.empty() || !f.localId || listed.count(AutoToken::NpcUid(f.plugin, f.localId))) {
 						continue;
 					}
 					PushID(static_cast<int>(1000 + i));
@@ -182,7 +182,7 @@ namespace Menu
 				int on = 0, loaded = 0;
 				for (const auto& r : rows) {
 					on += r.on;
-					loaded += r.status != "plugin not loaded";
+					loaded += r.status.find("not loaded") == std::string::npos;
 				}
 				TextDisabled("%d entries, %d switched on, %d in plugins that are loaded.", static_cast<int>(rows.size()), on, loaded);
 				if (BeginTable("##tok", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_SizingStretchProp)) {
@@ -200,19 +200,21 @@ namespace Menu
 						TableSetColumnIndex(0);
 						bool b = r.on;
 						if (Checkbox("##on", &b)) {
-							AutoToken::SetOn(r.plugin, r.id, b);
+							AutoToken::SetOn(r.uid, b);
 						}
 						TableSetColumnIndex(1);
-						TextUnformatted(r.name.c_str());
+						TextUnformatted((r.kind == "race" ? "Every " + (r.name.empty() ? r.edid : r.name) : r.name).c_str());
 						TableSetColumnIndex(2);
-						TextUnformatted(std::format("{} : {:06X}", r.plugin, r.id).c_str());
+						TextUnformatted((r.kind == "race" ? std::format("race {} : {}", r.plugin, r.id ? std::format("{:06X}", r.id) : r.edid) + (r.fromPlugin.empty() ? std::string() : "; only NPCs of " + r.fromPlugin) :
+				                                                                       std::format("{} : {:06X}", r.plugin, r.id))
+				                         .c_str());
 						TableSetColumnIndex(3);
 						TextUnformatted((r.source == "yours" ? "yours: " + r.why : r.why).c_str());
 						TableSetColumnIndex(4);
 						TextUnformatted(r.status.c_str());
 						TableSetColumnIndex(5);
 						if (r.user && SmallButton("remove")) {
-							AutoToken::Remove(r.plugin, r.id);
+							AutoToken::Remove(r.uid);
 						}
 						PopID();
 					}

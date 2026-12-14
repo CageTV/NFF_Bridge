@@ -217,7 +217,8 @@ _fl = {(pl, v["name"].lower()) for (pl, i), v in allnpc.items() if v["tier"] in 
 for (pl, i), v in allnpc.items():
     if not v["tier"] and v["name"] and (pl, v["name"].lower()) in _fl and not DEAD.search(v["edid"]): v["tier"] = "ALT"
 # hand-written seed: followers whose own system leaves no static trace (no follower faction, no teammate call)
-SEED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed.json")))["npcs"]
+SEEDDOC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed.json")))
+SEED = SEEDDOC["npcs"]
 for (pl, i), v in allnpc.items():
     for sd in SEED:
         if sd["plugin"].lower() == pl and sd["edid"].lower() == v["edid"].lower() and not v["tier"]: v["tier"] = "SEED"
@@ -240,6 +241,12 @@ if len(sys.argv) > 2:
     WHY = {"A": "own recruit script + follower faction", "A2": "own recruit script, no follower faction", "ALT": "other form of a flagged NPC", "SEED": "hand-written seed"}
     ents = [{"plugin": r["plugin"], "id": r["id"], "edid": r["edid"], "name": r["name"], "tier": r["tier"], "why": WHY[r["tier"]]}
             for r in rows if r["tier"] in WHY]
-    json.dump({"format": 1, "generator": "scan_followers.py", "entries": ents}, open(sys.argv[2], "w", encoding="utf-8"), indent=1)
+    for r in SEEDDOC.get("races", []):
+        e = {"kind": "race", "plugin": r["plugin"], "edid": r.get("edid", ""), "name": r.get("name", ""), "why": r.get("why", ""), "tier": "RACE"}
+        if r.get("id"): e["id"] = r["id"]
+        if r.get("fromPlugin"): e["fromPlugin"] = r["fromPlugin"]
+        if r.get("enabled") is False: e["enabled"] = False
+        ents.append(e)
+    json.dump({"format": 2, "generator": "scan_followers.py", "entries": ents}, open(sys.argv[2], "w", encoding="utf-8"), indent=1)
     print("autotoken list:", len(ents), "entries ->", sys.argv[2])
 print(json.dumps(out, indent=1))

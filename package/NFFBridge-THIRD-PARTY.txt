@@ -1,0 +1,18 @@
+NFF Bridge - license and third-party notices
+============================================
+
+NFF Bridge (NFFBridge.dll and its two JSON lists) is released under the GNU General Public License, version 3 or (at your option) any later
+version. The full text is in NFFBridge-LICENSE.txt, next to the DLL.
+
+The DLL links CommonLibSSE-NG by alandtse (https://github.com/alandtse/CommonLibSSE-NG, GPL-3.0 with the modding exception). The "older"
+build links the CommonLibSSE-NG fork of CharmedBaryon (https://github.com/CharmedBaryon/CommonLibSSE-NG, same terms).
+Both builds use spdlog (MIT, https://github.com/gabime/spdlog).
+It uses the SKSE Menu Framework client header (SKSEMenuFramework.h, GPL-3.0) to register its pages.
+It includes nlohmann/json by Niels Lohmann (MIT, https://github.com/nlohmann/json), Copyright (c) 2013-2025 Niels Lohmann.
+
+Nether's Follower Framework (NFF) by Nether is not included. NFF Bridge needs it. mcm_table.json describes the structure of NFF 2.8.6b's four global
+MCM pages and the logic of their scripts; the text shown in the menu is read from the player's own NFF install at run time.
+
+The Ignore token lists use the plugin names and EditorIDs of other mods to find actors; no assets or records of those mods are included.
+
+Source code: https://github.com/CageTV/NFF_Bridge (the DLL source, the scanner that makes autotoken.json, and the table generator).

@@ -1,5 +1,5 @@
 {
- "format": 1,
+ "format": 2,
  "generator": "scan_followers.py",
  "entries": [
   {
@@ -169,6 +169,80 @@
    "name": "Xelzaz",
    "tier": "ALT",
    "why": "other form of a flagged NPC"
+  },
+  {
+   "kind": "race",
+   "plugin": "ABunnysLife.esp",
+   "edid": "ABLRaceBunny",
+   "name": "A Bunny's Life bunnies",
+   "why": "A Bunny's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE"
+  },
+  {
+   "kind": "race",
+   "plugin": "ACatsLife.esp",
+   "edid": "ACLRaceCat",
+   "name": "A Cat's Life cats",
+   "why": "A Cat's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE"
+  },
+  {
+   "kind": "race",
+   "plugin": "Skyrim.esm",
+   "edid": "DogCompanionRace",
+   "name": "A Dog's Life dogs",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE",
+   "id": "0F1AC4",
+   "fromPlugin": "ADogsLife.esp"
+  },
+  {
+   "kind": "race",
+   "plugin": "Dawnguard.esm",
+   "edid": "DLC1HuskyBareCompanionRace",
+   "name": "A Dog's Life huskies",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE",
+   "id": "0122B7",
+   "fromPlugin": "ADogsLife.esp"
+  },
+  {
+   "kind": "race",
+   "plugin": "Dawnguard.esm",
+   "edid": "DLC1HuskyArmoredCompanionRace",
+   "name": "A Dog's Life armored huskies",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE",
+   "id": "003D01",
+   "fromPlugin": "ADogsLife.esp"
+  },
+  {
+   "kind": "race",
+   "plugin": "Dawnguard.esm",
+   "edid": "DLC1DeathHoundCompanionRace",
+   "name": "A Dog's Life death hounds",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE",
+   "id": "003D02",
+   "fromPlugin": "ADogsLife.esp"
+  },
+  {
+   "kind": "race",
+   "plugin": "ADogsLife.esp",
+   "edid": "ADLRaceKelpie",
+   "name": "A Dog's Life kelpies",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))",
+   "tier": "RACE"
+  },
+  {
+   "kind": "race",
+   "plugin": "Skyrim.esm",
+   "edid": "HorseRace",
+   "name": "horses",
+   "why": "A Horse's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449)). Off by default: it covers every horse in the game, so switch it on only if you use A Horse's Life",
+   "tier": "RACE",
+   "id": "0131FD",
+   "enabled": false
   }
  ]
 }

@@ -1,0 +1,3607 @@
+{
+ "summary": {
+  "plugins_scanned": 649,
+  "npcs_total": 5807,
+  "flagged": 29,
+  "spid_lines": 161,
+  "spid_matched_npcs": 22,
+  "spid_matched_and_flagged": 13,
+  "flagged_not_in_spid": 16
+ },
+ "flagged": [
+  {
+   "plugin": "Environs - Hroggars House.esp",
+   "mod": "Environs - Hroggar's House",
+   "edid": "ENVHroggarsHouseEisaNPC",
+   "name": "Eisa Blackthorn",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'EisaFollower' in quest 'ENVHroggarsHouseDialogue' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "ENVHroggarsHouseDialogue",
+     "EisaFollower",
+     true,
+     true,
+     [],
+     [
+      "QF_ENVHroggarsHouseDialogue_060008E3"
+     ]
+    ],
+    [
+     "ENVHroggarsHouseControlQuest",
+     "ENVHroggarsHouseEisaAlias",
+     false,
+     false,
+     [],
+     [
+      "QF_ENVHroggarsHouseControlQu_0620A196"
+     ]
+    ]
+   ],
+   "plugin_tm": [],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "C",
+   "id": "000805",
+   "in_spid": false
+  },
+  {
+   "plugin": "Inigo.esp",
+   "mod": "INIGO",
+   "edid": "Inigounique",
+   "name": "Inigo",
+   "sig": [
+    "alias 'InigoAlias' in quest 'InigoStatus' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "InigoLangley",
+     "Actor 1",
+     false,
+     false,
+     [],
+     [
+      "INI__QF_InigoLangley_0205F27D"
+     ]
+    ],
+    [
+     "InigoBadVibrations",
+     "Actor 1",
+     false,
+     false,
+     [],
+     [
+      "INI__QF_InigoBadVibrations_020695C5"
+     ]
+    ],
+    [
+     "InigoStatus",
+     "InigoAlias",
+     false,
+     true,
+     [
+      "InigoStatusInigoScript"
+     ],
+     [
+      "InigoStatusQuestScript"
+     ]
+    ],
+    [
+     "InigoNpcChat1",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoInnKeeper",
+     "Inigo",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoLangleyCabinHellos",
+     "InigoHellos",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoChildrenTalk1",
+     "InigoTalkingToChild",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoNpcChat1G",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoNpcChat1C",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoNpcChatMain",
+     "InigoChat",
+     false,
+     false,
+     [],
+     [
+      "INI__QF_InigoNpcChatMain_02095D76"
+     ]
+    ],
+    [
+     "InigoNpcChat1D",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoPlayerJourney",
+     "Actor1",
+     false,
+     false,
+     [],
+     [
+      "INI__QF_InigoPlayerJourney_0206CB85"
+     ]
+    ],
+    [
+     "InigoNpcChat1F",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoMapMarker",
+     "InigoMap",
+     false,
+     false,
+     [],
+     [
+      "INI__QF_InigoMapMarker_020632D2"
+     ]
+    ],
+    [
+     "InigoShopping",
+     "InigoShopping",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoNpcChat1B",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoBeggar",
+     "InigoGivesGold",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoNpcChat1E",
+     "Actor 1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoUsesShrine",
+     "InigoHealing",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoPlayerProg",
+     "Actor1",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "InigoChildrenTalk2",
+     "InigoTalkingToChild",
+     false,
+     false,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "InigofollowerDialogue",
+    "ini__tif__recruit",
+    "inigofollowerdialogue"
+   ],
+   "plugin_cap_npcs": 0,
+   "linked": false,
+   "tier": "SEED",
+   "id": "000D62",
+   "in_spid": true
+  },
+  {
+   "plugin": "KW-Kaidan.esp",
+   "mod": "Kaidan Revoiced - Community Expansion (KRCE)",
+   "edid": "KW_Kaidan",
+   "name": "Kaidan",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'Kaidan' in quest 'KW_COM'",
+    "alias 'Kaidan' in quest 'KW_K01' [own follow script]",
+    "alias 'Kaidan' in quest 'KW_KaidanRiding' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "KW_COM",
+     "Kaidan",
+     true,
+     false,
+     [],
+     []
+    ],
+    [
+     "KW_COL",
+     "Kaidan",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "KW_SMQ",
+     "Kaidan",
+     false,
+     false,
+     [
+      "KW_KaidanWitnessWordWallScript"
+     ],
+     []
+    ],
+    [
+     "KW_Books",
+     "Kaidan",
+     false,
+     false,
+     [],
+     [
+      "KW_BookFunctionsScript"
+     ]
+    ],
+    [
+     "KW_K01",
+     "Kaidan",
+     false,
+     true,
+     [
+      "KW_K01HealingReactionScript"
+     ],
+     [
+      "KW_QF_KW_K01_04157E72",
+      "KW_K01FunctionsScript"
+     ]
+    ],
+    [
+     "KW_WeddingSmall",
+     "Kaidan",
+     false,
+     false,
+     [],
+     [
+      "KW_WeddingSmallFunctionsScript",
+      "KW__QF_KW_WeddingSmall_0517F821"
+     ]
+    ],
+    [
+     "KW_WeddingBig",
+     "Kaidan",
+     false,
+     false,
+     [],
+     [
+      "KW__QF_KW_WeddingBig_0517F824",
+      "KW_WeddingBigFunctionsScript"
+     ]
+    ],
+    [
+     "KW_KaidanRiding",
+     "Kaidan",
+     false,
+     true,
+     [],
+     [
+      "KW_KaidanRidingQuestScript"
+     ]
+    ],
+    [
+     "KW_NPC",
+     "Kaidan",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "KW_K04",
+     "Kaidan",
+     false,
+     false,
+     [],
+     [
+      "KW_K04FunctionsScript",
+      "KW__QF_KW_K04_05247A05"
+     ]
+    ],
+    [
+     "KW_K07",
+     "Kaidan",
+     false,
+     false,
+     [],
+     [
+      "KW__QF_KW_K07_0548E220",
+      "KW_K07FunctionsScript"
+     ]
+    ],
+    [
+     "KW_Training",
+     "Kaidan",
+     false,
+     false,
+     [],
+     [
+      "KW_TrainingFunctions"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "KW_KaidanController"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "A",
+   "id": "002F9A",
+   "in_spid": true
+  },
+  {
+   "plugin": "Lucien.esp",
+   "mod": "Lucien - Immersive Fully Voiced Male Follower",
+   "edid": "JRLucien",
+   "name": "Lucien Flavius",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'JRLucien' in quest 'JRLucienRiding' [own follow script]",
+    "alias 'Lucien' in quest 'JRLucienGetHorseQuest' [own follow script]",
+    "alias 'Lucien' in quest 'JRLucienPersonal1' [own follow script]",
+    "alias 'Lucien' in quest 'JRLucienMQ' [own follow script]"
+   ],
+   "vmad_kw": true,
+   "al": [
+    [
+     "JRLucienDelphine",
+     "Lucien",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JRLucienMapMarker",
+     "LucienAlias",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JRLucienRiding",
+     "JRLucien",
+     false,
+     true,
+     [],
+     [
+      "JRLucienRidingQuestScript"
+     ]
+    ],
+    [
+     "JRLucienGetHorseQuest",
+     "Lucien",
+     false,
+     true,
+     [],
+     [
+      "JR_QF_JRLucienGetHorseQuest_0462424C"
+     ]
+    ],
+    [
+     "JRLucienSongs",
+     "JRLucien",
+     false,
+     false,
+     [],
+     [
+      "JR0LucienSongsScript"
+     ]
+    ],
+    [
+     "JRLucienCroc",
+     "Lucien",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JRLucienLucifer",
+     "Lucien",
+     false,
+     false,
+     [],
+     [
+      "JR0_QF_JRLucienLucifer_05936388"
+     ]
+    ],
+    [
+     "JRLucienPersonal1",
+     "Lucien",
+     false,
+     true,
+     [],
+     [
+      "JR_BossFunctions",
+      "JR_QF_JRLucienPersonal1_042B13ED"
+     ]
+    ],
+    [
+     "JRLucienMQ",
+     "Lucien",
+     false,
+     true,
+     [],
+     [
+      "JR_QF_JRLucienMQ_0500AA3A"
+     ]
+    ],
+    [
+     "JRLucienLydia",
+     "Lucien",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JRLucienTraining",
+     "Lucien",
+     false,
+     false,
+     [
+      "JRLucienCombatStateChangeScript"
+     ],
+     [
+      "JRLucienSpellControlScript",
+      "JRLucienTrainingScript",
+      "JR_QF_JRLucienTraining_0506ADF2"
+     ]
+    ],
+    [
+     "JRLucienEsbern",
+     "Lucien",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JRLucienReading",
+     "Lucien",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JRLucienInigo",
+     "Lucien",
+     false,
+     false,
+     [],
+     [
+      "JRLucienInigoFunctions",
+      "JR0_QF_JRLucienInigo_0413FA47"
+     ]
+    ],
+    [
+     "JRLucienDumzbtharInvitation",
+     "JRLucienAlias",
+     false,
+     false,
+     [],
+     [
+      "JR_QF_JRLucienDumzbtharInvita_054ACFAC"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "LucienController",
+    "luciencontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "A",
+   "id": "005900",
+   "in_spid": true
+  },
+  {
+   "plugin": "Recorder Follower Base.esp",
+   "mod": "Recorder - Standalone Fully Voiced Follower",
+   "edid": "0_Recorder",
+   "name": "Recorder",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'RecorderDrunken' in quest 'PPRecorderDialogueDrunken' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "PPRecorderDialogueDrunken",
+     "RecorderDrunken",
+     false,
+     true,
+     [],
+     [
+      "PPRecorderDIalogueDrunken_0201AA0B"
+     ]
+    ],
+    [
+     "PPRecorderOmnicoIntro",
+     "Recorder",
+     false,
+     false,
+     [],
+     [
+      "PP02018434"
+     ]
+    ],
+    [
+     "PPRecorderMarriagePostQuest",
+     "Recorder",
+     false,
+     false,
+     [],
+     [
+      "PPRecorderMarriagePostQue_0201637A"
+     ]
+    ],
+    [
+     "PPRecorderLostFilesQuest",
+     "Recorder",
+     false,
+     false,
+     [],
+     [
+      "PPRecorderLostFilesQuest_010236C3",
+      "RecorderPowerSeedGift"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "RecorderDialogueFollowerScript",
+    "recorderdialoguefollowerscript"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "A",
+   "id": "000D70",
+   "in_spid": true
+  },
+  {
+   "plugin": "Recorder Follower Base.esp",
+   "mod": "Recorder - Standalone Fully Voiced Follower",
+   "edid": "0_RecorderPastVersion",
+   "name": "Recorder",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "PPRecorderLostFilesFirstFilesScene",
+     "RecorderGhost",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "PPRecorderLostFilesSecondFilesScene",
+     "RecorderGhost",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "PPRecorderLostFilesFifthFilesScene",
+     "RecorderGhost",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "PPRecorderLostFilesThirdFilesScene",
+     "RecorderGhost",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "PPRecorderLostFilesQuest",
+     "RecorderGhost",
+     false,
+     false,
+     [],
+     [
+      "PPRecorderLostFilesQuest_010236C3",
+      "RecorderPowerSeedGift"
+     ]
+    ],
+    [
+     "PPRecorderLostFilesFourthFilesScene",
+     "RecorderGhost",
+     false,
+     false,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "RecorderDialogueFollowerScript",
+    "recorderdialoguefollowerscript"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "A",
+   "id": "0261FF",
+   "in_spid": true
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "mod": "Redcap the Riekling - A Fully Voice-Acted Immersive Follower and Quest",
+   "edid": "FA01Bigpig",
+   "name": "Bigpig",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'BigpigSkaalAlias' in quest 'FA01RedcapSkaalQ' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "FA01RedcapSolstheimVillageQ",
+     "BigpigVillageQAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapSolstheimVi_050D079B"
+     ]
+    ],
+    [
+     "FA01BigpigIntroQ",
+     "BigpigIntroQAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01BigpigIntroQ_050D58D2"
+     ]
+    ],
+    [
+     "FA01BigpigIntroSceneHolderQ",
+     "BigpigIntroSceneAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01BigpigIntroSceneH_050D58D3"
+     ]
+    ],
+    [
+     "FA01RedcapWereboarQ",
+     "FA01WereboarQBigpigAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapWereboarQ_0518C066"
+     ]
+    ],
+    [
+     "FA01BigpigWereboarTransformationQ",
+     "BigpigTransformAlias",
+     false,
+     false,
+     [
+      "FA01BigpigTransformAliasScript"
+     ],
+     [
+      "FA01_QF_FA01BigpigWereboarTra_051D2F3F"
+     ]
+    ],
+    [
+     "FA01RedcapSkaalQ",
+     "BigpigSkaalAlias",
+     false,
+     true,
+     [],
+     [
+      "FA01SkaalQTimerScript",
+      "FA01LonCatchUpScript",
+      "FA01_QF_FA01RedcapSkaalQ_051D2F75"
+     ]
+    ],
+    [
+     "FA01RedcapAndRemiInteractionsQ",
+     "BigpigRemi",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapAndInigoInteractionsQ",
+     "BigpigInigo",
+     false,
+     false,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "FA01BigpigController",
+    "FA01RedcapController",
+    "fa01bigpigcontroller",
+    "fa01redcapcontroller"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "A",
+   "id": "0988FD",
+   "in_spid": true
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "mod": "Redcap the Riekling - A Fully Voice-Acted Immersive Follower and Quest",
+   "edid": "FA01BigpigWereboar",
+   "name": "Bigpig",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "FA01RedcapWereboarQ",
+     "BigpigWereboarQWereboarAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapWereboarQ_0518C066"
+     ]
+    ],
+    [
+     "FA01BigpigWereboarTransformationQ",
+     "BigpigWereboarAlias",
+     false,
+     false,
+     [
+      "FA01WereboarAliasTurnBackScript"
+     ],
+     [
+      "FA01_QF_FA01BigpigWereboarTra_051D2F3F"
+     ]
+    ],
+    [
+     "FA01RedcapAndInigoInteractionsQ",
+     "BigpigWereboarInigo",
+     false,
+     false,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "FA01BigpigController",
+    "FA01RedcapController",
+    "fa01bigpigcontroller",
+    "fa01redcapcontroller"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "ALT",
+   "id": "1C3BFE",
+   "in_spid": true
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "mod": "Redcap the Riekling - A Fully Voice-Acted Immersive Follower and Quest",
+   "edid": "FA01HircineVoice",
+   "name": "Bigpig",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "FA01RedcapWereboarQ",
+     "FA01WereboarQHircineAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapWereboarQ_0518C066"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "FA01BigpigController",
+    "FA01RedcapController",
+    "fa01bigpigcontroller",
+    "fa01redcapcontroller"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "ALT",
+   "id": "19117A",
+   "in_spid": false
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "mod": "Redcap the Riekling - A Fully Voice-Acted Immersive Follower and Quest",
+   "edid": "FA01RedcapFollower",
+   "name": "Redcap",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'RedcapAlias' in quest 'FA01BigpigCombatSummon' [own follow script]",
+    "alias 'RedcapManosQAlias' in quest 'FA01RedcapSolstheimManosQ' [own follow script]",
+    "alias 'RedcapAniseQAlias' in quest 'FA01RedcapAniseQ' [own follow script]",
+    "alias 'RedcapRedGodAlias' in quest 'FA01RedcapRedGodQ' [own follow script]",
+    "alias 'RedcapSkaalAlias' in quest 'FA01RedcapSkaalQ' [own follow script]",
+    "alias 'RedcapNessa' in quest 'FA01RedcapAndNessaInteractionsQ' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "FA01BigpigCombatSummon",
+     "RedcapAlias",
+     false,
+     true,
+     [
+      "BigpigCombatSummonScript"
+     ],
+     [
+      "FA01_QF_FA01BigpigCombatSummo_050B71B9"
+     ]
+    ],
+    [
+     "FA01RedcapSolstheimVillageQ",
+     "RedcapVillageQAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapSolstheimVi_050D079B"
+     ]
+    ],
+    [
+     "FA01BigpigIntroSceneHolderQ",
+     "RedcapBigpigIntroSceneAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01BigpigIntroSceneH_050D58D3"
+     ]
+    ],
+    [
+     "FA01RedcapSolstheimManosQ",
+     "RedcapManosQAlias",
+     false,
+     true,
+     [],
+     [
+      "FA01_QF_FA01RedcapSolstheimMa_050D58E3",
+      "FA01RedcapCatchUpScript"
+     ]
+    ],
+    [
+     "FA01RedcapAniseQ",
+     "RedcapAniseQAlias",
+     false,
+     true,
+     [],
+     [
+      "FA01_QF_FA01RedcapAniseQ_050DFB5A"
+     ]
+    ],
+    [
+     "FA01RedcapRedGodQ",
+     "RedcapRedGodAlias",
+     false,
+     true,
+     [],
+     [
+      "FA01_QF_FA01RedcapRedGodQ_05135DED",
+      "FA01RedGodTimerScript"
+     ]
+    ],
+    [
+     "FA01RedcapWereboarQ",
+     "FA01WereboarQRedcapAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapWereboarQ_0518C066"
+     ]
+    ],
+    [
+     "FA01RedcapAndXelzazInteractionsQ",
+     "RedcapAlias",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapSkaalQ",
+     "RedcapSkaalAlias",
+     false,
+     true,
+     [],
+     [
+      "FA01SkaalQTimerScript",
+      "FA01LonCatchUpScript",
+      "FA01_QF_FA01RedcapSkaalQ_051D2F75"
+     ]
+    ],
+    [
+     "FA01RedcapAndNessaInteractionsQ",
+     "RedcapNessa",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapAndRemiInteractionsQ",
+     "RedcapRemi",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapAndMeekoInteractionsQ",
+     "RedcapMeeko",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapAndInigoInteractionsQ",
+     "RedcapInigo",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapCollegeOfWinterholdQ",
+     "RedcapCollegeAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapCollegeOfWi_054F8537"
+     ]
+    ],
+    [
+     "FA01DebugSceneHolderQ",
+     "Redcap",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "FA01RedcapMQParty",
+     "RedcapPartyAlias",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapMQParty_05065E29"
+     ]
+    ],
+    [
+     "FA01RedcapArmorQ",
+     "Redcap",
+     false,
+     false,
+     [],
+     [
+      "FA01_QF_FA01RedcapArmorQ_052ACC28"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "FA01BigpigController",
+    "FA01RedcapController",
+    "fa01bigpigcontroller",
+    "fa01redcapcontroller"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "A",
+   "id": "005900",
+   "in_spid": true
+  },
+  {
+   "plugin": "FA01RedcapFollower.esp",
+   "mod": "Redcap the Riekling - A Fully Voice-Acted Immersive Follower and Quest",
+   "edid": "FA01RedcapOnBigpig",
+   "name": "Redcap",
+   "sig": [],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "FA01BigpigController",
+    "FA01RedcapController",
+    "fa01bigpigcontroller",
+    "fa01redcapcontroller"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "ALT",
+   "id": "4E922F",
+   "in_spid": false
+  },
+  {
+   "plugin": "Relationship Dialogue Overhaul.esp",
+   "mod": "Relationship Dialogue Overhaul - RDO SE",
+   "edid": "_DunoreRDO",
+   "name": "Dunore",
+   "sig": [
+    "PotentialFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "RDO_GeleborFollowerScript",
+    "RDO_IsranFollowerScript",
+    "RDO_ValericaFollowerScript",
+    "rdo_geleborfollowerscript",
+    "rdo_isranfollowerscript",
+    "rdo_valericafollowerscript"
+   ],
+   "plugin_cap_npcs": 6,
+   "linked": false,
+   "tier": "B",
+   "id": "12857D",
+   "in_spid": false
+  },
+  {
+   "plugin": "Relationship Dialogue Overhaul.esp",
+   "mod": "Relationship Dialogue Overhaul - RDO SE",
+   "edid": "_KaieRDO",
+   "name": "Kaie",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "a_RDOKaieConfrontPlayer",
+     "Kaie",
+     false,
+     false,
+     [
+      "RDO_KaieQuestAliasScript"
+     ],
+     [
+      "RDO_KaieConfrontQuestFragments"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "RDO_GeleborFollowerScript",
+    "RDO_IsranFollowerScript",
+    "RDO_ValericaFollowerScript",
+    "rdo_geleborfollowerscript",
+    "rdo_isranfollowerscript",
+    "rdo_valericafollowerscript"
+   ],
+   "plugin_cap_npcs": 6,
+   "linked": false,
+   "tier": "B",
+   "id": "CE2329",
+   "in_spid": false
+  },
+  {
+   "plugin": "Relationship Dialogue Overhaul.esp",
+   "mod": "Relationship Dialogue Overhaul - RDO SE",
+   "edid": "_LorionRDO",
+   "name": "Lorion",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "RDO_GeleborFollowerScript",
+    "RDO_IsranFollowerScript",
+    "RDO_ValericaFollowerScript",
+    "rdo_geleborfollowerscript",
+    "rdo_isranfollowerscript",
+    "rdo_valericafollowerscript"
+   ],
+   "plugin_cap_npcs": 6,
+   "linked": false,
+   "tier": "B",
+   "id": "CDD221",
+   "in_spid": false
+  },
+  {
+   "plugin": "Relationship Dialogue Overhaul.esp",
+   "mod": "Relationship Dialogue Overhaul - RDO SE",
+   "edid": "_NubareeRDO",
+   "name": "Nubaree",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "RDO_GeleborFollowerScript",
+    "RDO_IsranFollowerScript",
+    "RDO_ValericaFollowerScript",
+    "rdo_geleborfollowerscript",
+    "rdo_isranfollowerscript",
+    "rdo_valericafollowerscript"
+   ],
+   "plugin_cap_npcs": 6,
+   "linked": false,
+   "tier": "B",
+   "id": "CAA801",
+   "in_spid": false
+  },
+  {
+   "plugin": "Relationship Dialogue Overhaul.esp",
+   "mod": "Relationship Dialogue Overhaul - RDO SE",
+   "edid": "_RazitaRDO",
+   "name": "Razita",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "RDO_GeleborFollowerScript",
+    "RDO_IsranFollowerScript",
+    "RDO_ValericaFollowerScript",
+    "rdo_geleborfollowerscript",
+    "rdo_isranfollowerscript",
+    "rdo_valericafollowerscript"
+   ],
+   "plugin_cap_npcs": 6,
+   "linked": false,
+   "tier": "B",
+   "id": "CBEC0D",
+   "in_spid": false
+  },
+  {
+   "plugin": "Relationship Dialogue Overhaul.esp",
+   "mod": "Relationship Dialogue Overhaul - RDO SE",
+   "edid": "_SarynRDO",
+   "name": "Saryn",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction"
+   ],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "RDO_GeleborFollowerScript",
+    "RDO_IsranFollowerScript",
+    "RDO_ValericaFollowerScript",
+    "rdo_geleborfollowerscript",
+    "rdo_isranfollowerscript",
+    "rdo_valericafollowerscript"
+   ],
+   "plugin_cap_npcs": 6,
+   "linked": false,
+   "tier": "B",
+   "id": "CC3D14",
+   "in_spid": false
+  },
+  {
+   "plugin": "Rigmor.esp",
+   "mod": "Rigmor of Bruma",
+   "edid": "Rigmor_NPC",
+   "name": "Rigmor",
+   "sig": [
+    "PotentialFollowerFaction",
+    "alias 'Rigmor_NPC' in quest 'Rigmor_SkinheadTestFollower' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorQuest00' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorQA03BleakFallsBarrow' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorQA02DragonRising' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorQA05TheGreybeards' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorQA06Kynesgrove' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest03' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest01' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest02' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest04' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest05' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest06' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'RigmorQuest06a' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "Rigmor_SkinheadTestFollower",
+     "Rigmor_NPC",
+     true,
+     true,
+     [
+      "RigmorIsOnMountScript"
+     ],
+     [
+      "QF_Rigmor_SkinheadTestFollow_020F3D88"
+     ]
+    ],
+    [
+     "RigmorQuest00",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQuest00_020FC4ED"
+     ]
+    ],
+    [
+     "RigmorQA03BleakFallsBarrow",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQuestAware_0513CCCE"
+     ]
+    ],
+    [
+     "RigmorQA02DragonRising",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF__05146EE6"
+     ]
+    ],
+    [
+     "RigmorQA01BeforeTheStorm",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF__05146EE7"
+     ]
+    ],
+    [
+     "RigmorQA05TheGreybeards",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQA05TheGreybeards_051AC521"
+     ]
+    ],
+    [
+     "RigmorQA06Kynesgrove",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQA06Kynesgrove_051C09D7"
+     ]
+    ],
+    [
+     "RigmorChatterQuest",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorChatterQuest_0521BC99"
+     ]
+    ],
+    [
+     "RigmorAdoptionQuest",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorAdoptionQuest_052300E4"
+     ]
+    ],
+    [
+     "RigmorQuest03",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQuest03_020246A7"
+     ]
+    ],
+    [
+     "RigmorQuest01",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQuest01_02021E26"
+     ]
+    ],
+    [
+     "Rigmor_Dialogue",
+     "Rigmor_NPC",
+     false,
+     false,
+     [],
+     [
+      "Rigmor_UtilityScript",
+      "QF_Rigmor_Dialogue_05018C8C"
+     ]
+    ],
+    [
+     "RigmorQuest02",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQuest02_0202EBD5"
+     ]
+    ],
+    [
+     "RigmorQuest04",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF__0202C03F"
+     ]
+    ],
+    [
+     "RigmorQuest05",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF__0203A035"
+     ]
+    ],
+    [
+     "RigmorQuest06",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF__0204A704"
+     ]
+    ],
+    [
+     "RigmorQuest06a",
+     "Rigmor_NPC",
+     false,
+     true,
+     [],
+     [
+      "QF__02093C25"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "Rigmor_DialogueFollowerScript",
+    "rigmor_dialoguefollowerscript"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "A",
+   "id": "000D62",
+   "in_spid": true
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "mod": "Rigmor of Cyrodiil",
+   "edid": "RigmorRoC01",
+   "name": "Rigmor",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "RigmorTessioBringsDrinks",
+     "Rigmor01",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorTessioBringsDrinks_0300716E"
+     ]
+    ],
+    [
+     "RigmorRoCQuest02",
+     "Rigmor01",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest02_0300A66B"
+     ]
+    ],
+    [
+     "RigmorRoCQuest01",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest01_03001912"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "QF_RigmorDialogueFollower_04005DCF",
+    "QF_RigmorRoseDialogueFollowe_07069040",
+    "RigmorDialogueFollower",
+    "RigmorRoseDialogueFollower",
+    "qf_rigmordialoguefollower_04005dcf",
+    "qf_rigmorrosedialoguefollowe_07069040",
+    "rigmordialoguefollower",
+    "rigmorrosedialoguefollower"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "ALT",
+   "id": "2FEC2E",
+   "in_spid": false
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "mod": "Rigmor of Cyrodiil",
+   "edid": "RigmorRoC02",
+   "name": "Rigmor",
+   "sig": [
+    "alias 'Rigmor02' in quest 'RigmorDLCQuest06' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorRoCRQuest05' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "RigmorRoCQuest03",
+     "Rigmor02",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest03_03009867"
+     ]
+    ],
+    [
+     "RigmorRoCQuest02",
+     "Rigmor02",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest02_0300A66B"
+     ]
+    ],
+    [
+     "RigmorDLCQuest03",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorDLCQuest03_0303079C"
+     ]
+    ],
+    [
+     "RigmorDLCQuest04",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorDLCQuest04_03039229"
+     ]
+    ],
+    [
+     "RigmorDLCQuest06",
+     "Rigmor02",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCQuest06_0604619D"
+     ]
+    ],
+    [
+     "RigmorRoCQuest01",
+     "Rigmor02",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest01_03001912"
+     ]
+    ],
+    [
+     "RigmorBabyQuest",
+     "Rigmor02",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorBabyQuest_04001914"
+     ]
+    ],
+    [
+     "RigmorRoCRQuest05",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorRoCRQuest05_060064C3"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "QF_RigmorDialogueFollower_04005DCF",
+    "QF_RigmorRoseDialogueFollowe_07069040",
+    "RigmorDialogueFollower",
+    "RigmorRoseDialogueFollower",
+    "qf_rigmordialoguefollower_04005dcf",
+    "qf_rigmorrosedialoguefollowe_07069040",
+    "rigmordialoguefollower",
+    "rigmorrosedialoguefollower"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "ALT",
+   "id": "2FEC2D",
+   "in_spid": false
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "mod": "Rigmor of Cyrodiil",
+   "edid": "RigmorRoC03",
+   "name": "Rigmor",
+   "sig": [
+    "PotentialFollowerFaction",
+    "alias 'RigmorRoC03' in quest 'RigmorDLCQuest01' [own follow script]",
+    "alias 'RigmorRoC03' in quest 'RigmorDLCQuest01INIT' [own follow script]",
+    "alias 'RigmorR0C03' in quest 'RigmorRoCQuest06' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorRoCQuest08' [own follow script]",
+    "alias 'Rigmor03' in quest 'RigmorDLCQuest06' [own follow script]",
+    "alias 'rigmor' in quest 'RigmorDLCRSilverhome' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorDLCRSaints' [own follow script]",
+    "alias 'RigmorRoC03' in quest 'RigmorDialogueFollower' [own follow script]",
+    "alias 'Rigmor' in quest 'RigmorRoCQuest12' [own follow script]",
+    "alias 'Rigmor03' in quest 'RigmorRoCRQuest05' [own follow script]",
+    "alias 'RigmorRoC03' in quest 'RigmorDialogueDismiss' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "RigmorDLCQuest01",
+     "RigmorRoC03",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCQuest01_0300B2CC"
+     ]
+    ],
+    [
+     "RigmorDLCQuest01INIT",
+     "RigmorRoC03",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCQuest01INIT_0300C3E1"
+     ]
+    ],
+    [
+     "RigmorRoCQuest06",
+     "RigmorR0C03",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorRoCQuest06_0300D738"
+     ]
+    ],
+    [
+     "RigmorRoCQuest05",
+     "Rigmor03",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest05_0300F7E5"
+     ]
+    ],
+    [
+     "RigmorRoCQuest08",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorRoCQuest08_0301208F"
+     ]
+    ],
+    [
+     "RigmorRoCQuest09",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest09_0301336D"
+     ]
+    ],
+    [
+     "RigmorDLCQuest02",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorDLCQuest02_03016024"
+     ]
+    ],
+    [
+     "RigmorRoCQuest07",
+     "RigmorRoC03",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest07_03032A37"
+     ]
+    ],
+    [
+     "RigmorDLCQuest06",
+     "Rigmor03",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCQuest06_0604619D"
+     ]
+    ],
+    [
+     "RigmorDLCRSilverhome",
+     "rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCRSilverhome_0604BE50"
+     ]
+    ],
+    [
+     "RigmorDLCRSaints",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCRSaints_0604BF56"
+     ]
+    ],
+    [
+     "RigmorRoCQuest04",
+     "Rigmor03",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest04_03006F70"
+     ]
+    ],
+    [
+     "RigmorHorseQuest",
+     "RigmorRoC03",
+     false,
+     false,
+     [
+      "RigmorRebootHorseScript"
+     ],
+     [
+      "QF_RigmorHorseQuest_04005DF7",
+      "QF_RigmorHorseQuest_055C682A"
+     ]
+    ],
+    [
+     "RigmorDialogueFollower",
+     "RigmorRoC03",
+     true,
+     true,
+     [],
+     [
+      "QF_RigmorDialogueFollower_04005DCF",
+      "RigmorDialogueFollower"
+     ]
+    ],
+    [
+     "RigmorRestoreLifeQuest",
+     "RigmorRoC03",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRestoreLifeQuest_0400435B"
+     ]
+    ],
+    [
+     "RigmorKissQuest",
+     "RigmorRoC03",
+     false,
+     false,
+     [],
+     [
+      "QF__03004C43"
+     ]
+    ],
+    [
+     "RigmorSitQuest",
+     "RigmorRoC03",
+     false,
+     false,
+     [],
+     [
+      "QF__03004C43",
+      "QF_RigmorSitQuest_055C6AC9"
+     ]
+    ],
+    [
+     "RigmorRoCQuest10",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest10_0301D5EB"
+     ]
+    ],
+    [
+     "RigmorRoCQuest11",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorRoCQuest11_03007230"
+     ]
+    ],
+    [
+     "RigmorRoCQuest12",
+     "Rigmor",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorRoCQuest12_0300A62B"
+     ]
+    ],
+    [
+     "RigmorRoCRQuest05",
+     "Rigmor03",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorRoCRQuest05_060064C3"
+     ]
+    ],
+    [
+     "RigmorDialogueDismiss",
+     "RigmorRoC03",
+     true,
+     true,
+     [],
+     [
+      "QF_RigmorDialogueDismiss_06034A34"
+     ]
+    ],
+    [
+     "RigmorDialogueRelax",
+     "RigmorRoC03",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorDialogueRelax_06034A33"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "QF_RigmorDialogueFollower_04005DCF",
+    "QF_RigmorRoseDialogueFollowe_07069040",
+    "RigmorDialogueFollower",
+    "RigmorRoseDialogueFollower",
+    "qf_rigmordialoguefollower_04005dcf",
+    "qf_rigmorrosedialoguefollowe_07069040",
+    "rigmordialoguefollower",
+    "rigmorrosedialoguefollower"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": true,
+   "tier": "A",
+   "id": "00AA7B",
+   "in_spid": false
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "mod": "Rigmor of Cyrodiil",
+   "edid": "RigmorRoC03Pregnant",
+   "name": "Rigmor",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "RigmorDLCQuest05",
+     "Rigmor",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorDLCQuest05_03041E40"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "QF_RigmorDialogueFollower_04005DCF",
+    "QF_RigmorRoseDialogueFollowe_07069040",
+    "RigmorDialogueFollower",
+    "RigmorRoseDialogueFollower",
+    "qf_rigmordialoguefollower_04005dcf",
+    "qf_rigmorrosedialoguefollowe_07069040",
+    "rigmordialoguefollower",
+    "rigmorrosedialoguefollower"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "ALT",
+   "id": "0473B1",
+   "in_spid": false
+  },
+  {
+   "plugin": "RigmorCyrodiil.esm",
+   "mod": "Rigmor of Cyrodiil",
+   "edid": "RigmorRoseRoC",
+   "name": "Rose",
+   "sig": [
+    "PotentialFollowerFaction",
+    "alias 'Rose' in quest 'RigmorDLCQuest06' [own follow script]",
+    "alias 'Rose' in quest 'RigmorDLCRSilverhome' [own follow script]",
+    "alias 'Rose' in quest 'RigmorDLCRSaints' [own follow script]",
+    "alias 'RoseFollower' in quest 'RigmorRoseDismissedQuest' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "RigmorDLCQuest06",
+     "Rose",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCQuest06_0604619D"
+     ]
+    ],
+    [
+     "RigmorDLCRSilverhome",
+     "Rose",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCRSilverhome_0604BE50"
+     ]
+    ],
+    [
+     "RigmorDLCRSaints",
+     "Rose",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorDLCRSaints_0604BF56"
+     ]
+    ],
+    [
+     "RigmorRoseDismissedQuest",
+     "RoseFollower",
+     true,
+     true,
+     [],
+     [
+      "QF_RigmorRoseDismissedQuest_07069044"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "QF_RigmorDialogueFollower_04005DCF",
+    "QF_RigmorRoseDialogueFollowe_07069040",
+    "RigmorDialogueFollower",
+    "RigmorRoseDialogueFollower",
+    "qf_rigmordialoguefollower_04005dcf",
+    "qf_rigmorrosedialoguefollowe_07069040",
+    "rigmordialoguefollower",
+    "rigmorrosedialoguefollower"
+   ],
+   "plugin_cap_npcs": 2,
+   "linked": false,
+   "tier": "A",
+   "id": "5CA027",
+   "in_spid": false
+  },
+  {
+   "plugin": "SofiaFollower.esp",
+   "mod": "Sofia - The Funny Fully Voiced Follower",
+   "edid": "JJSofiaFollower",
+   "name": "Sofia",
+   "sig": [
+    "alias 'Sofia' in quest 'JJSofiaScripts' [own follow script]",
+    "alias 'SofiaRef' in quest 'JJSofiaMCM' [own follow script]",
+    "alias 'SofiaFollower' in quest 'JJSofiaFollowerMain' [own follow script]",
+    "alias 'SofiaRef' in quest 'JJSofiaMainQuestDialogue' [own follow script]",
+    "alias 'SofiaRef' in quest 'JJSofiaWeddingCeremony' [own follow script]",
+    "alias 'SofiaRef' in quest 'JJSofiaRelationship' [own follow script]",
+    "alias 'Sofia' in quest 'JJSofiaDialogue' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "JJSofiaIdleDialogue",
+     "Sofia",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaScripts",
+     "Sofia",
+     false,
+     true,
+     [
+      "JJSofiaScriptsStartUp"
+     ],
+     [
+      "SofiaNewVersionScript",
+      "SofiaUpdateScript",
+      "SofiaCatchUpNewScript"
+     ]
+    ],
+    [
+     "JJSofiaMCM",
+     "SofiaRef",
+     false,
+     true,
+     [],
+     [
+      "SofiaMCMscript"
+     ]
+    ],
+    [
+     "JJSofiaGetHasSKSE",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     [
+      "SofiaHasSKSEscript"
+     ]
+    ],
+    [
+     "JJSofiaFollowerMain",
+     "SofiaFollower",
+     true,
+     true,
+     [
+      "SofiaAliasScript"
+     ],
+     [
+      "SofiaFollowerScript"
+     ]
+    ],
+    [
+     "JJSofiaLeadTheWay",
+     "InnLocationAlias",
+     false,
+     false,
+     [
+      "SofiaLeadTheWayScript"
+     ],
+     [
+      "SofiaKeyDebugScript"
+     ]
+    ],
+    [
+     "JJSofiaDrunk",
+     "SofiaRef",
+     false,
+     false,
+     [
+      "SofiaDrunkScript"
+     ],
+     [
+      "QF_JJSofiaDrunk_0201A866"
+     ]
+    ],
+    [
+     "JJSofiaMainQuestDialogue",
+     "SofiaRef",
+     false,
+     true,
+     [],
+     [
+      "JJSofiaQuestUpdateScript",
+      "JJSofiaQuestLineManager"
+     ]
+    ],
+    [
+     "JJSofiaQuest",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     [
+      "QF_JJSofiaQuest_020285BD",
+      "JJSofiaIntroFGScript"
+     ]
+    ],
+    [
+     "JJSofiaBardSongs",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaNazeemComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaBattleCommands",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaSidequestDialogue",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaCastSpell",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaCarlottaComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaBraithComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaGiveGift",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaTrackingMarker",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     [
+      "QF_JJSofiaTrackingMarker_02043CED"
+     ]
+    ],
+    [
+     "JJSofiaClothingFix",
+     "SofiaRef",
+     false,
+     false,
+     [
+      "SofiaClothingFix"
+     ],
+     []
+    ],
+    [
+     "JJSofiaWeddingCeremony",
+     "SofiaRef",
+     false,
+     true,
+     [],
+     [
+      "QF_JJSofiaWeddingCeremony_0205167F"
+     ]
+    ],
+    [
+     "JJSofiaRelationship",
+     "SofiaRef",
+     false,
+     true,
+     [],
+     [
+      "JJSofiaRelationshipScript",
+      "SofiaMarriageScript"
+     ]
+    ],
+    [
+     "JJSofiaWardrobe",
+     "SofiaRef",
+     false,
+     false,
+     [
+      "SofiaWardrobeScript"
+     ],
+     []
+    ],
+    [
+     "JJSofiaLarsComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaNelkirComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaTaarieComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaEndarieComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaGuardComment",
+     "SofiaRef",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "JJSofiaDialogue",
+     "Sofia",
+     false,
+     true,
+     [],
+     [
+      "SofiaCommentScript"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "SofiaFollowerScript",
+    "sofiafollowerscript"
+   ],
+   "plugin_cap_npcs": 0,
+   "linked": true,
+   "tier": "A2",
+   "id": "0012C4",
+   "in_spid": true
+  },
+  {
+   "plugin": "018Auri.esp",
+   "mod": "Song of the Green (Auri Follower)",
+   "edid": "018Auri",
+   "name": "Auri",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'Auri' in quest '018RideAuriRide' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "018AuriFaendalScenes",
+     "Auri",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "018AuriRomance",
+     "Auri",
+     false,
+     false,
+     [],
+     [
+      "A18__QF_018AuriRomance_050AEC07",
+      "A18_AuriRomanceFunctions"
+     ]
+    ],
+    [
+     "018AuriMapMarker",
+     "Auri",
+     false,
+     false,
+     [],
+     [
+      "A18_AuriMapMarkerScript",
+      "A18__QF_018AuriMapMarker_055317F1"
+     ]
+    ],
+    [
+     "018NPCScenes",
+     "Auri",
+     false,
+     false,
+     [],
+     [
+      "A18_NPCScenesFunctions"
+     ]
+    ],
+    [
+     "018AuriMeekoscenes",
+     "Auri",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "018RideAuriRide",
+     "Auri",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "018AuriSeranaScene01",
+     "Auri",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "018AuriFriendQuest",
+     "Auri",
+     false,
+     false,
+     [],
+     [
+      "A18_AuriFriendQuestFunctions",
+      "QF_018AuriFriendQuest_0703E4B1"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "A18_AuriController"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "A",
+   "id": "000D63",
+   "in_spid": true
+  },
+  {
+   "plugin": "Toccata.esp",
+   "mod": "Toccata Follower SE (With Elisif Replacer Option)",
+   "edid": "Toccata",
+   "name": "Toccata",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'Toccata' in quest '_tcctQST_FollowerGeneric' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "_tcctQST_FollowerGeneric",
+     "Toccata",
+     true,
+     true,
+     [
+      "Toccata_FollowerGenericToccataAlias"
+     ],
+     [
+      "Toccata_FollowerGenericScript"
+     ]
+    ],
+    [
+     "a_Toccata_Monitor",
+     "Toccata",
+     false,
+     false,
+     [
+      "Toccata_MonitorAliasScript"
+     ],
+     []
+    ]
+   ],
+   "plugin_tm": [],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "C",
+   "id": "000D62",
+   "in_spid": false
+  },
+  {
+   "plugin": "002Willow.esp",
+   "mod": "Willow of Riften - (Custom Voiced Bosmer Follower)",
+   "edid": "02W_WillowFollower",
+   "name": "Willow",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'Willow' in quest '02W_WillowCompanions'"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "02W_WillowThievesGuild",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowandFeris",
+     "WillowAlias",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowPersonalQuestions",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowDLC2",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowFoxQuest",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowMeet",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowPersonalMiscQuest",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowMiscQuest",
+     "Willlow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowPersonalQuest",
+     "Willow",
+     false,
+     false,
+     [],
+     [
+      "WE02_QF_02W_WillowPersonalQue_05265A8C"
+     ]
+    ],
+    [
+     "02W_WillowDarkBrotherHood",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowCompanions",
+     "Willow",
+     true,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowMeeko",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowMSQ",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "02W_WillowCollegeofWinterhold",
+     "Willow",
+     false,
+     false,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "WoodElfController"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "A",
+   "id": "00AA1A",
+   "in_spid": false
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "mod": "Xelzaz - Custom Fully Voiced Argonian Telvanni Follower",
+   "edid": "BPUFXelzaz",
+   "name": "Xelzaz",
+   "sig": [
+    "PotentialFollowerFaction",
+    "CurrentFollowerFaction",
+    "alias 'Xelzaz' in quest 'BPUFXelzazRelationshipQuest' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazAndRedcapInteractions' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazDA16' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazDA10' [own follow script]",
+    "alias 'XelzazAlias' in quest 'BPUFXelzazFollower' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazVampireQuest' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazAndLucienInteractions' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazRiseInTheEast' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazWaitingQuest' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazRemielRedcapInteractions' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazDB' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazMQThalmorEmbassy' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazEscortQuest' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazCompanions'",
+    "alias 'Xelzaz' in quest 'BPUFXelzazAndNebarraInteractions' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazMeadQuest' [own follow script]",
+    "alias 'XelzazAlias' in quest 'BPUFXelzazandKhashInteractions' [own follow script]",
+    "alias 'XelzazAlias' in quest 'BPUFXelzazAndRemielInteractions' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazDA11' [own follow script]",
+    "alias 'Xelzaz' in quest 'BPUFXelzazDawnguard' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "BPUFXelzazRelationshipQuest",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     [
+      "BPUFXelzazRelationshipTimeScript",
+      "BPUF_QF_BPUFXelzazRelationshi_056D4AB5"
+     ]
+    ],
+    [
+     "BPUFXelzazAndRedcapInteractions",
+     "Xelzaz",
+     false,
+     true,
+     [
+      "BPUFXelRedXelzazBleedoutScript"
+     ],
+     []
+    ],
+    [
+     "BPUFXelzazWindhelmShops",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA16",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazGuarQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazGuarQuest_057A4615",
+      "BPUFXelzazGuarTimerScript"
+     ]
+    ],
+    [
+     "BPUFXelzazRavenRockShops",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA10",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazKukriQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazKukriQuest_050BECC9"
+     ]
+    ],
+    [
+     "BPUFXelzazFollower",
+     "XelzazAlias",
+     true,
+     true,
+     [
+      "BPUFXelzazFightingPlayerScript",
+      "BPUFXelzazEnterBleedoutScript"
+     ],
+     [
+      "BPUFXelzazController",
+      "BPUF_QF_BPUFXelzazFollower_06014C05"
+     ]
+    ],
+    [
+     "BPUFXelzazHighPriorityLines",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazVampireQuest",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazAndLucienInteractions",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazRiseInTheEast",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazTeleportQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazTeleportQue_05576DAA",
+      "BPUFXelzazPropylonTimerScript"
+     ]
+    ],
+    [
+     "BPUFXelzazWaitingQuest",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     [
+      "BPUFXelzazWaitingQuestTimer",
+      "BPUF_QF_BPUFXelzazWaitingQues_056A1FC7"
+     ]
+    ],
+    [
+     "BPUFXelzazSpellToggleQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUFXelzazSpellToggleScript"
+     ]
+    ],
+    [
+     "BPUFXelzazTheSleepingTree",
+     "Xelzaz",
+     false,
+     false,
+     [
+      "BPUFXelzazAliasSleepingTreeScript"
+     ],
+     [
+      "BPUF_QF_BPUFXelzazTheSleeping_0579F4DA",
+      "BPUFXelzazSleepingTreeTimer"
+     ]
+    ],
+    [
+     "BPUFXelzazMarkarth",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazRemielRedcapInteractions",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazRemielRedca_05855B8F"
+     ]
+    ],
+    [
+     "BPUFXelzazImperialLegion",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazImperialLeg_05126450"
+     ]
+    ],
+    [
+     "BPUFXelzazWhiterun",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA08",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDB",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA06",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazCrimsonNirnroot",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUFXelzazCrimsonNirnrootCounter",
+      "BPUFXelzazCrimsonTimersScript",
+      "BPUF_QF_BPUFXelzazCrimsonNirn_05C6E975"
+     ]
+    ],
+    [
+     "BPUFXelzazRooviGhost",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazRooviGhost_05558789"
+     ]
+    ],
+    [
+     "BPUFXelzazMQThalmorEmbassy",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazAndThograInteractions",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazTheWindsOfChange",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazTelMithryn",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDragonRemains",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazRiften",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazAndAuriInteractions",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA03",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazNoteQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazNoteQuest_052E40DD"
+     ]
+    ],
+    [
+     "BPUFXelzazEscortQuest",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazEscortQuest_051BE431"
+     ]
+    ],
+    [
+     "BPUFXelzazHousingQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA05",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA04",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazCompanions",
+     "Xelzaz",
+     true,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazRobGrave",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazRobGrave_05FB7606"
+     ]
+    ],
+    [
+     "BPUFXelzazImpressiveView",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazPlayerDeath",
+     "XelzazRef",
+     false,
+     false,
+     [
+      "BPUFXelzazPlayerDeathScript"
+     ],
+     [
+      "BPUFXelzazPlayerDeathScript"
+     ]
+    ],
+    [
+     "BPUFXelzazScarfQuest",
+     "Xelzaz",
+     false,
+     false,
+     [
+      "BPUFXelzazForceEquipScarf"
+     ],
+     [
+      "BPUF_QF_BPUFXelzazScarfQuest_05E08D51"
+     ]
+    ],
+    [
+     "BPUFXelzazWindhelm",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA14",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazAndNebarraInteractions",
+     "Xelzaz",
+     false,
+     true,
+     [
+      "BPUFXelNebXelzazBleedoutScript"
+     ],
+     []
+    ],
+    [
+     "BPUFXelzazMeadQuest",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     [
+      "BPUFXelzazMeadJuniperCounter",
+      "BPUFXelzazMeadPrepTimer",
+      "BPUFXelzazMeadRooviTimer",
+      "BPUF_QF_BPUFXelzazMeadQuest_05F47F25"
+     ]
+    ],
+    [
+     "BPUFXelzazAndCrocInteractions",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA13",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazLostHistLeaf",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazLostHistLea_05E408E2"
+     ]
+    ],
+    [
+     "BPUFXelzazFrostLily",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazFrostLily_05598A4B"
+     ]
+    ],
+    [
+     "BPUFXelzazandKhashInteractions",
+     "XelzazAlias",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazAndRemielInteractions",
+     "XelzazAlias",
+     false,
+     true,
+     [
+      "BPUFXelzazRemielXelzazBleedout"
+     ],
+     [
+      "BPUFXelzazRemielMourningTimerScript",
+      "BPUF_QF_BPUFXelzazAndRemielIn_053E67AF"
+     ]
+    ],
+    [
+     "BPUFXelzazDA09",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDA11",
+     "Xelzaz",
+     false,
+     true,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazDawnguard",
+     "Xelzaz",
+     false,
+     true,
+     [
+      "BPUFXelzazDGTurnOnPlayerDeathScript"
+     ],
+     [
+      "BPUF_QF_BPUFXelzazDawnguard_05087146"
+     ]
+    ],
+    [
+     "BPUFXelzazDA01",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazTrackerQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazTrackerQues_0546F5F5",
+      "BPUFXelzazRooviTimer"
+     ]
+    ],
+    [
+     "BPUFXelzazDA15",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazTG",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazArmorQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazArmorQuest_0540D29D"
+     ]
+    ],
+    [
+     "BPUFXelzazFriendlyFire",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazPotionUseQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazPotionUseQu_05F3DD1B",
+      "BPUFXelzazPotionUseQuestTimer"
+     ]
+    ],
+    [
+     "BPUFXelzazTheRift",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazNameQuest",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ],
+    [
+     "BPUFXelzazRemielFallingOut",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     [
+      "BPUFXelzazRemielFallingOutTimer",
+      "BPUF_QF_BPUFXelzazRemielFalli_055E67BB"
+     ]
+    ],
+    [
+     "BPUFXelzazAndLuciferInteractions",
+     "Xelzaz",
+     false,
+     false,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "BPUFXelzazController",
+    "bpufxelzazcontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": true,
+   "tier": "A",
+   "id": "00AA00",
+   "in_spid": true
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "mod": "Xelzaz - Custom Fully Voiced Argonian Telvanni Follower",
+   "edid": "BPUFXelzazGhost",
+   "name": "Xelzaz",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "BPUFXelzazRooviGhost",
+     "XelzazGhost",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazRooviGhost_05558789"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "BPUFXelzazController",
+    "bpufxelzazcontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": "ALT",
+   "id": "54E584",
+   "in_spid": true
+  }
+ ],
+ "spid_not_flagged": [
+  {
+   "plugin": "Rigmor.esp",
+   "mod": "Rigmor of Bruma",
+   "edid": "Rigmor_NPCDead",
+   "name": "Rigmor",
+   "sig": [
+    "alias 'Rigmor_Dias' in quest 'RigmorQuest15' [own follow script]",
+    "alias 'Rigmor_Dias' in quest 'RigmorQuest16' [own follow script]",
+    "alias 'Rigmor_Dias' in quest 'RigmorQuest18' [own follow script]",
+    "alias 'Rigmor_NPC' in quest 'Rigmor_DialogueFollower' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "RigmorQuest15",
+     "Rigmor_Dias",
+     false,
+     true,
+     [],
+     [
+      "QF__020C1DF0"
+     ]
+    ],
+    [
+     "RigmorQuest16",
+     "Rigmor_Dias",
+     false,
+     true,
+     [],
+     [
+      "QF__020C8AEC"
+     ]
+    ],
+    [
+     "RigmorQuest17",
+     "Rigmor_Dias",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorQuest17_020D0E89"
+     ]
+    ],
+    [
+     "RigmorQuest18",
+     "Rigmor_Dias",
+     false,
+     true,
+     [],
+     [
+      "QF_RigmorQuest18_020E106B"
+     ]
+    ],
+    [
+     "Rigmor_Dialogue",
+     "Rigmor_Dead",
+     false,
+     false,
+     [],
+     [
+      "Rigmor_UtilityScript",
+      "QF_Rigmor_Dialogue_05018C8C"
+     ]
+    ],
+    [
+     "Rigmor_DialogueFollower",
+     "Rigmor_NPC",
+     true,
+     true,
+     [
+      "RigmorPlayerIsOnMount02"
+     ],
+     [
+      "Rigmor_DialogueFollowerScript",
+      "QF_Rigmor_DialogueFollower_02028E36"
+     ]
+    ],
+    [
+     "RigmorQuest12",
+     "Rigmor_Dias",
+     false,
+     false,
+     [],
+     [
+      "QF_RigmorQuest12_020A5CB8"
+     ]
+    ],
+    [
+     "RigmorQuest13",
+     "Rigmor_Dias",
+     false,
+     false,
+     [],
+     [
+      "QF__020B17FB"
+     ]
+    ],
+    [
+     "RigmorQuest14",
+     "Rigmor_Dias",
+     false,
+     false,
+     [],
+     [
+      "QF__020BB2F3"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "Rigmor_DialogueFollowerScript",
+    "rigmor_dialoguefollowerscript"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": true,
+   "tier": ""
+  },
+  {
+   "plugin": "Rigmor.esp",
+   "mod": "Rigmor of Bruma",
+   "edid": "Rigmor_NPCDeadDUPLICATE001",
+   "name": "Rigmor",
+   "sig": [],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "Rigmor_DialogueFollowerScript",
+    "rigmor_dialoguefollowerscript"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "mod": "Xelzaz - Custom Fully Voiced Argonian Telvanni Follower",
+   "edid": "BPUFXelzazDunmerCourier",
+   "name": "Redoran Courier",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "BPUFXelzazGuarQuest",
+     "Courier",
+     false,
+     false,
+     [],
+     [
+      "BPUF_QF_BPUFXelzazGuarQuest_057A4615",
+      "BPUFXelzazGuarTimerScript"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "BPUFXelzazController",
+    "bpufxelzazcontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "mod": "Xelzaz - Custom Fully Voiced Argonian Telvanni Follower",
+   "edid": "BPUFXelzazThograPlaceholder",
+   "name": "Thogra gra-Mugur",
+   "sig": [],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "BPUFXelzazController",
+    "bpufxelzazcontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  },
+  {
+   "plugin": "BPUFXelzazFollower.esp",
+   "mod": "Xelzaz - Custom Fully Voiced Argonian Telvanni Follower",
+   "edid": "BPUFXelzazBandedGuarCharger",
+   "name": "Banded Guar Charger",
+   "sig": [],
+   "vmad_kw": false,
+   "al": [
+    [
+     "BPUFXelzazGuarQuest",
+     "Guar",
+     false,
+     false,
+     [
+      "BPUFXelzazGuarInteractionScript"
+     ],
+     [
+      "BPUF_QF_BPUFXelzazGuarQuest_057A4615",
+      "BPUFXelzazGuarTimerScript"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "BPUFXelzazController",
+    "bpufxelzazcontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  },
+  {
+   "plugin": "Lucien.esp",
+   "mod": "Lucien - Immersive Fully Voiced Male Follower",
+   "edid": "JRLucienCrocPlaceholder",
+   "name": "Lucien Croc Placeholder",
+   "sig": [],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "LucienController",
+    "luciencontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  },
+  {
+   "plugin": "Lucien.esp",
+   "mod": "Lucien - Immersive Fully Voiced Male Follower",
+   "edid": "JRLucienLuciferPlaceholder",
+   "name": "",
+   "sig": [],
+   "vmad_kw": false,
+   "plugin_tm": [
+    "LucienController",
+    "luciencontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  },
+  {
+   "plugin": "Lucien.esp",
+   "mod": "Lucien - Immersive Fully Voiced Male Follower",
+   "edid": "JRLucienHorse",
+   "name": "",
+   "sig": [
+    "alias 'JRLucienHorse' in quest 'JRLucienRiding' [own follow script]",
+    "alias 'LucienHorse' in quest 'JRLucienGetHorseQuest' [own follow script]",
+    "alias 'Clive' in quest 'JRLucienFollower' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "JRLucienRiding",
+     "JRLucienHorse",
+     false,
+     true,
+     [],
+     [
+      "JRLucienRidingQuestScript"
+     ]
+    ],
+    [
+     "JRLucienGetHorseQuest",
+     "LucienHorse",
+     false,
+     true,
+     [],
+     [
+      "JR_QF_JRLucienGetHorseQuest_0462424C"
+     ]
+    ],
+    [
+     "JRLucienFollower",
+     "Clive",
+     true,
+     true,
+     [],
+     [
+      "LucienController",
+      "LucienFunctions",
+      "JR_QF_JRLucienFollower_0500591E"
+     ]
+    ]
+   ],
+   "plugin_tm": [
+    "LucienController",
+    "luciencontroller"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": true,
+   "tier": ""
+  },
+  {
+   "plugin": "018Auri.esp",
+   "mod": "Song of the Green (Auri Follower)",
+   "edid": "018AuriMount",
+   "name": "Thistlefoot",
+   "sig": [
+    "alias 'Thistlefoot' in quest '018RideAuriRide' [own follow script]"
+   ],
+   "vmad_kw": false,
+   "al": [
+    [
+     "018RideAuriRide",
+     "Thistlefoot",
+     false,
+     true,
+     [],
+     []
+    ]
+   ],
+   "plugin_tm": [
+    "A18_AuriController"
+   ],
+   "plugin_cap_npcs": 1,
+   "linked": false,
+   "tier": ""
+  }
+ ],
+ "vmfail": 2,
+ "vmfail_sample": [
+  [
+   "Mumirnik_Instincts_Quest_PetOptions",
+   "ValueError('ptype 0')"
+  ],
+  [
+   "Mumirnik_Instincts_Quest_Setup",
+   "ValueError('ptype 0')"
+  ]
+ ]
+}

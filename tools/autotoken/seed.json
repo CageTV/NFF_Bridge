@@ -1,5 +1,75 @@
-{"_note": "hand-written: followers whose own follower system leaves no static trace. plugin + NPC EditorID.",
+{
+ "_note": "hand-written: followers whose own follower system leaves no static trace. plugin + NPC EditorID.",
  "npcs": [
-  {"plugin": "Inigo.esp", "edid": "Inigounique", "why": "own quest alias + own follow script, but no follower faction and no SetPlayerTeammate in a follow-named script"},
-  {"plugin": "SofiaFollower.esp", "edid": "JJSofiaFollower", "why": "backup: own AI, no teammate call; also caught by the no-faction rule"}
- ]}
+  {
+   "plugin": "Inigo.esp",
+   "edid": "Inigounique",
+   "why": "own quest alias + own follow script, but no follower faction and no SetPlayerTeammate in a follow-named script"
+  },
+  {
+   "plugin": "SofiaFollower.esp",
+   "edid": "JJSofiaFollower",
+   "why": "backup: own AI, no teammate call; also caught by the no-faction rule"
+  }
+ ],
+ "races": [
+  {
+   "plugin": "ABunnysLife.esp",
+   "edid": "ABLRaceBunny",
+   "name": "A Bunny's Life bunnies",
+   "why": "A Bunny's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "ACatsLife.esp",
+   "edid": "ACLRaceCat",
+   "name": "A Cat's Life cats",
+   "why": "A Cat's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "Skyrim.esm",
+   "id": "0F1AC4",
+   "edid": "DogCompanionRace",
+   "fromPlugin": "ADogsLife.esp",
+   "name": "A Dog's Life dogs",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "Dawnguard.esm",
+   "id": "0122B7",
+   "edid": "DLC1HuskyBareCompanionRace",
+   "fromPlugin": "ADogsLife.esp",
+   "name": "A Dog's Life huskies",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "Dawnguard.esm",
+   "id": "003D01",
+   "edid": "DLC1HuskyArmoredCompanionRace",
+   "fromPlugin": "ADogsLife.esp",
+   "name": "A Dog's Life armored huskies",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "Dawnguard.esm",
+   "id": "003D02",
+   "edid": "DLC1DeathHoundCompanionRace",
+   "fromPlugin": "ADogsLife.esp",
+   "name": "A Dog's Life death hounds",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "ADogsLife.esp",
+   "edid": "ADLRaceKelpie",
+   "name": "A Dog's Life kelpies",
+   "why": "A Dog's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449))"
+  },
+  {
+   "plugin": "Skyrim.esm",
+   "id": "0131FD",
+   "edid": "HorseRace",
+   "name": "horses",
+   "enabled": false,
+   "why": "A Horse's Life runs its own framework (NFF Ignore Token for Darkfox's Animals - SPID (Nexus 150449)). Off by default: it covers every horse in the game, so switch it on only if you use A Horse's Life"
+  }
+ ]
+}
