@@ -6,6 +6,8 @@
  */
 #include "PCH.h"
 #include "Mcm.h"
+#include "Bridge.h"
+#include "Lang.h"
 
 #include <nlohmann/json.hpp>
 
@@ -26,6 +28,8 @@ namespace Mcm
 		struct Row
 		{
 			bool        header{ false };
+			bool        chrome{ false };       // the value is this mod's own text (On, Off, not set ...): translated when drawn
+			bool        labelChrome{ false };  // same for the label
 			std::string label, value;
 			bool        disabled{ false };
 			std::string id, kind, fmt;  // id = NFF's option id ("IDOptActivity[20]"); kind = toggle / slider / ...
@@ -126,9 +130,13 @@ namespace Mcm
 			return {};
 		}
 
+		std::mutex  g_textLock;
+		std::string g_textLang;  // the language code the NFF labels in g_text were loaded for
+
 		std::string Translate(const std::string& s)
 		{
 			if (!s.empty() && s[0] == '$') {
+				std::lock_guard tl(g_textLock);
 				const auto it = g_text.find(s);
 				return it == g_text.end() ? s : it->second;
 			}
@@ -365,6 +373,7 @@ namespace Mcm
 					}
 					const auto label = args.empty() ? Val{} : Eval(args[0], c);
 					r.label = label.k == Val::Str ? Translate(label.s) : "(depends on the game)";
+					r.labelChrome = label.k != Val::Str;
 					const auto val = args.size() > 1 ? Eval(args[1], c) : Val{};
 					r.kind = kind;
 					if (s.contains("id") && s["id"].is_string()) {
@@ -384,22 +393,27 @@ namespace Mcm
 					}
 					if (kind == "text" && val.k == Val::Unknown) {
 						r.value = "(shown by NFF's menu)";
+						r.chrome = true;
 					} else if (val.k == Val::Unknown) {
 						r.value = "(NFF computes this one)";
+						r.chrome = true;
 					} else if (val.k == Val::Str) {
 						r.value = Translate(val.s);
 					} else if (val.k == Val::Num) {
 						if (kind == "toggle") {
 							r.value = val.n != 0 ? "On" : "Off";
+							r.chrome = true;
 						} else if (kind == "slider") {
 							r.value = Format(args.size() > 2 && args[2].is_array() && args[2][0] == "str" ? args[2][1].get<std::string>() : "{1}", val.n);
 						} else if (kind == "keymap") {
 							r.value = val.n <= 0 ? "not set" : "key " + std::to_string(static_cast<int>(val.n));
+							r.chrome = true;
 						} else {
 							r.value = Num(val.n, 2);
 						}
 					} else {
 						r.value = "(object)";
+						r.chrome = true;
 					}
 					c.rows->push_back(r);
 				}
@@ -437,12 +451,24 @@ namespace Mcm
 			return s;
 		}
 
-		void LoadTranslation()
+		// NFF ships its own labels in several languages (Data/Interface/Translations/nwsFollowerFramework_<language>.txt). The pages read NFF's English file
+		// first and then the file of the language chosen for this mod, so a text NFF has not translated stays English. Nothing of NFF's text is copied into this mod.
+		const char* NffLanguageName(const std::string& a_code)
 		{
-			// the user's own NFF translation (english)
-			std::ifstream in("Data/Interface/Translations/nwsFollowerFramework_english.txt", std::ios::binary);
+			static const std::pair<const char*, const char*> kFiles[] = { { "de", "german" }, { "fr", "french" }, { "es", "spanish" }, { "it", "italian" }, { "pl", "polish" },
+				{ "ru", "russian" }, { "cs", "czech" }, { "ja", "japanese" }, { "ko", "korean" }, { "zh", "chinese" } };
+			for (const auto& [code, name] : kFiles) {
+				if (a_code == code) {
+					return name;
+				}
+			}
+			return "english";
+		}
+
+		void ReadNffFile(const std::string& a_name, std::unordered_map<std::string, std::string>& a_out)
+		{
+			std::ifstream in("Data/Interface/Translations/nwsFollowerFramework_" + a_name + ".txt", std::ios::binary);
 			if (!in) {
-				SKSE::log::warn("NFF's english translation file was not found: labels show their keys");
 				return;
 			}
 			std::string raw((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
@@ -458,10 +484,28 @@ namespace Mcm
 				}
 				const auto tab = line.find('\t');
 				if (line.size() > 1 && line[0] == '$' && tab != std::string::npos) {
-					g_text[line.substr(0, tab)] = line.substr(tab + 1);
+					a_out[line.substr(0, tab)] = line.substr(tab + 1);
 				}
 			}
-			SKSE::log::info("NFF labels loaded: {}", g_text.size());
+		}
+
+		void LoadTranslation(const std::string& code)
+		{
+			const std::string                            name = NffLanguageName(code);
+			std::unordered_map<std::string, std::string> text;
+			ReadNffFile("english", text);
+			if (name != "english") {
+				ReadNffFile(name, text);
+			}
+			if (text.empty()) {
+				SKSE::log::warn("NFF's translation files were not found: labels show their keys");
+			}
+			{
+				std::lock_guard tl(g_textLock);
+				g_text = std::move(text);
+				g_textLang = code;
+			}
+			SKSE::log::info("NFF labels loaded: {} ({} of NFF)", g_text.size(), name);
 		}
 
 		// ---- stage 1: apply a plain toggle / slider change (only options tools/gen_mcm_actions.py proved side-effect free)
@@ -546,6 +590,25 @@ namespace Mcm
 			});
 		}
 
+		// "{1} seconds" -> the same with the unit word of the chosen language ("{1} Sekunden"); the {n} hole is kept
+		std::string TranslateUnits(const std::string& fmt)
+		{
+			const auto open = fmt.find('{');
+			const auto close = fmt.find('}');
+			if (open == std::string::npos || close == std::string::npos || close < open) {
+				return fmt;
+			}
+			const auto word = [](const std::string& part) {
+				const auto a = part.find_first_not_of(' ');
+				if (a == std::string::npos) {
+					return part;
+				}
+				const auto b = part.find_last_not_of(' ');
+				return part.substr(0, a) + Lang::T(part.substr(a, b - a + 1).c_str()) + part.substr(b + 1);
+			};
+			return word(fmt.substr(0, open)) + fmt.substr(open, close - open + 1) + word(fmt.substr(close + 1));
+		}
+
 		// "{1} seconds" -> "%.1f seconds" (a % in the text is escaped)
 		std::string PrintfFormat(const std::string& fmt)
 		{
@@ -574,29 +637,41 @@ namespace Mcm
 			if (a_page >= g_pages.size()) {
 				return;
 			}
-			TextWrapped("Mirror of NFF's own menu page: the values are worked out from NFF itself. Plain on/off switches and sliders can be changed here once you allow it below; "
-			            "everything else (menus, buttons, options that trigger an action) still has to be changed in NFF's SkyUI menu.");
+			Lang::Ensure(Bridge::Cfg().language);
+			if (Lang::Code() != g_textLang) {
+				SKSE::GetTaskInterface()->AddTask([code = Lang::Code()] {  // the labels come from NFF's file of the new language: read it, then work the pages out again
+					LoadTranslation(code);
+					for (auto& p : g_pages) {
+						RunPage(p);
+					}
+				});
+			}
+			TextWrapped("%s", Lang::T("Mirror of NFF's own menu page: the values are worked out from NFF itself. Plain on/off switches and sliders can be changed here once you allow it below; "
+			                         "everything else (menus, buttons, options that trigger an action) still has to be changed in NFF's SkyUI menu."));
 			bool allow = g_allowEdit.load();
-			if (Checkbox("Allow changes from this menu (on/off switches and sliders that need no extra action)", &allow)) {
+			if (Checkbox(Lang::T("Allow changes from this menu (on/off switches and sliders that need no extra action)"), &allow)) {
 				g_allowEdit = allow;
+				Bridge::Cfg().mcmAllowEdit = allow;
+				Bridge::SaveConfig();
 			}
 			std::lock_guard lk(g_lock);
 			if (BeginTable("##opts", 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp, ImVec2(0.0f, std::max(200.0f, GetContentRegionAvail().y - 10.0f)))) {
 				TableSetupScrollFreeze(0, 1);
-				TableSetupColumn("Setting", ImGuiTableColumnFlags_WidthStretch, 4.0f);
-				TableSetupColumn("Value", ImGuiTableColumnFlags_WidthStretch, 2.0f);
+				TableSetupColumn(Lang::T("Setting"), ImGuiTableColumnFlags_WidthStretch, 4.0f);
+				TableSetupColumn(Lang::T("Value"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
 				TableHeadersRow();
 				for (const auto& r : g_pages[a_page].rows) {
 					TableNextRow();
 					TableSetColumnIndex(0);
+					const std::string label = Lang::T(r.label.c_str());  // NFF's own text is already in the chosen language; this mod's English texts and the odd literal of NFF's are looked up
 					if (r.header) {
-						TextColored(ImVec4(0.64f, 0.65f, 0.96f, 1.0f), "%s", r.label.c_str());
+						TextColored(ImVec4(0.64f, 0.65f, 0.96f, 1.0f), "%s", label.c_str());
 						continue;
 					}
 					if (r.disabled) {
-						TextDisabled("%s", r.label.c_str());
+						TextDisabled("%s", label.c_str());
 					} else {
-						TextUnformatted(r.label.c_str());
+						TextUnformatted(label.c_str());
 					}
 					TableSetColumnIndex(1);
 					const auto act = (g_allowEdit.load() && !r.disabled && r.hasNum && !r.id.empty()) ? g_actions.find(r.id) : g_actions.end();
@@ -611,7 +686,7 @@ namespace Mcm
 							const double lo = act->second["min"].get<double>(), hi = act->second["max"].get<double>(), step = act->second["step"].get<double>();
 							float        v = g_editId == r.id ? g_editVal : static_cast<float>(r.num);
 							SetNextItemWidth(-1.0f);
-							if (SliderFloat(wid.c_str(), &v, static_cast<float>(lo), static_cast<float>(hi), PrintfFormat(r.fmt).c_str())) {
+							if (SliderFloat(wid.c_str(), &v, static_cast<float>(lo), static_cast<float>(hi), PrintfFormat(TranslateUnits(r.fmt)).c_str())) {
 								g_editId = r.id;
 								g_editVal = v;
 							}
@@ -621,10 +696,18 @@ namespace Mcm
 								g_editId.clear();
 							}
 						}
-					} else if (r.disabled) {
-						TextDisabled("%s", r.value.c_str());
 					} else {
-						TextUnformatted(r.value.c_str());
+						std::string shown = r.value;
+						if (r.chrome) {
+							shown = shown.rfind("key ", 0) == 0 ? std::string(Lang::T("key ")) + shown.substr(4) : std::string(Lang::T(shown.c_str()));
+						} else if (r.kind == "slider" && r.hasNum && !r.fmt.empty()) {
+							shown = Format(TranslateUnits(r.fmt), r.num);
+						}
+						if (r.disabled) {
+							TextDisabled("%s", shown.c_str());
+						} else {
+							TextUnformatted(shown.c_str());
+						}
 					}
 				}
 				EndTable();
@@ -670,7 +753,9 @@ namespace Mcm
 				g_actions[id] = a;
 			}
 		}
-		LoadTranslation();
+		Lang::Ensure(Bridge::Cfg().language);
+		g_allowEdit = Bridge::Cfg().mcmAllowEdit;
+		LoadTranslation(Lang::Code());
 		g_loaded = true;
 		SKSE::log::info("NFF pages mirrored: {} pages, {} string arrays", g_pages.size(), g_arrays.size());
 	}

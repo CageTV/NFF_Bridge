@@ -31,7 +31,7 @@ namespace Lang
 		// the SKSE Menu Framework setting that loads the font of a language ("" when the default font has its letters)
 		std::string FontSetting(const std::string& a_code)
 		{
-			return a_code == "ja" ? "EnableJapanese" : a_code == "zh" ? "EnableChinese" : a_code == "ko" ? "EnableKorean" : a_code == "ru" ? "EnableCyrillic" : std::string();
+			return a_code == "ja" ? "EnableJapanese" : a_code == "zh" ? "EnableChinese" : a_code == "ko" ? "EnableKorean" : a_code == "ru" ? "EnableCyrillic" : (a_code == "pl" || a_code == "cs") ? "EnablePolish" : std::string();
 		}
 
 		bool FontEnabled(const std::string& a_setting)
@@ -229,6 +229,14 @@ namespace Lang
 
 	std::vector<std::pair<std::string, std::string>> Available()
 	{
+		// the picker asks every frame: read the folder and the font setting at most every two seconds
+		static std::vector<std::pair<std::string, std::string>> cached;
+		static std::chrono::steady_clock::time_point              stamp{};
+		const auto                                                now = std::chrono::steady_clock::now();
+		if (!cached.empty() && now - stamp < std::chrono::seconds(2)) {
+			return cached;
+		}
+		stamp = now;
 		std::vector<std::pair<std::string, std::string>> out;
 		out.emplace_back("en", "English");
 		std::error_code ec;
@@ -248,11 +256,15 @@ namespace Lang
 			const auto    j = nlohmann::json::parse(in, nullptr, false, true);
 			std::string name = !j.is_discarded() && j.is_object() ? j.value("name", code) : code;
 			const auto  english = !j.is_discarded() && j.is_object() ? j.value("englishName", EnglishName(code)) : EnglishName(code);
-			if (!english.empty() && english != name) {
-				name += " (" + english + ")";  // readable even when the font of the language is not loaded
+			const auto font = FontSetting(code);
+			if (!font.empty() && !english.empty() && !FontEnabled(font)) {
+				name = english;  // the letters of the native name would show as ? without the font
+			} else if (!english.empty() && english != name) {
+				name += " (" + english + ")";
 			}
 			out.emplace_back(code, name);
 		}
+		cached = out;
 		return out;
 	}
 }

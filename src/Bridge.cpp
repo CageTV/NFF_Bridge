@@ -91,6 +91,7 @@ namespace Bridge
 		g_cfg.autoToken = j.value("autoToken", false);
 		g_cfg.autoLearn = j.value("autoLearn", false);
 		g_cfg.language = j.value("language", std::string("auto"));
+		g_cfg.mcmAllowEdit = j.value("mcmAllowEdit", false);
 		g_cfg.frameworkPlugins = { "recorder follower base.esp", "lucien.esp", "annanpcs.esp", "inigo.esp" };
 		if (j.contains("frameworkPlugins")) {
 			g_cfg.frameworkPlugins.clear();
@@ -508,6 +509,7 @@ namespace Bridge
 	j["autoToken"] = g_cfg.autoToken;
 	j["autoLearn"] = g_cfg.autoLearn;
 	j["language"] = g_cfg.language;
+	j["mcmAllowEdit"] = g_cfg.mcmAllowEdit;
 	j["frameworkPlugins"] = g_cfg.frameworkPlugins;
 		j["excludePlugins"] = g_cfg.excludePlugins;
 		j["excludeNames"] = g_cfg.excludeNames;

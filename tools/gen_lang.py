@@ -139,6 +139,42 @@ S = {
 "Language": ("Sprache", "Langue", "Idioma", "Lingua", "Język", "Язык", "Jazyk", "言語", "语言"),
 }
 
+
+# the four NFF pages: this mod's own texts (NFF's labels come from NFF's own translation files)
+S.update({
+"Mirror of NFF's own menu page: the values are worked out from NFF itself. Plain on/off switches and sliders can be changed here once you allow it below; everything else (menus, buttons, options that trigger an action) still has to be changed in NFF's SkyUI menu.": (
+ "Spiegel von NFFs eigener Menüseite: Die Werte werden von NFF selbst ermittelt. Einfache Ein/Aus-Schalter und Regler lassen sich hier ändern, sobald du es unten erlaubst; alles andere (Menüs, Schaltflächen, Optionen mit Aktion) muss weiter in NFFs SkyUI-Menü geändert werden.",
+ "Miroir de la page de menu de NFF : les valeurs sont calculées à partir de NFF lui-même. Les interrupteurs et curseurs simples peuvent être modifiés ici une fois autorisé ci-dessous ; tout le reste (menus, boutons, options déclenchant une action) doit encore être modifié dans le menu SkyUI de NFF.",
+ "Espejo de la página de menú de NFF: los valores se calculan a partir del propio NFF. Los interruptores y deslizadores simples se pueden cambiar aquí cuando lo permitas abajo; todo lo demás (menús, botones, opciones que lanzan una acción) hay que cambiarlo en el menú SkyUI de NFF.",
+ "Specchio della pagina di menu di NFF: i valori sono calcolati da NFF stesso. Gli interruttori e i cursori semplici si possono cambiare qui dopo averlo consentito sotto; tutto il resto (menu, pulsanti, opzioni che avviano un'azione) va ancora cambiato nel menu SkyUI di NFF.",
+ "Lustro strony menu NFF: wartości są obliczane przez sam NFF. Proste przełączniki i suwaki można tu zmieniać po zezwoleniu poniżej; wszystko inne (menu, przyciski, opcje uruchamiające akcję) trzeba nadal zmieniać w menu SkyUI NFF.",
+ "Зеркало страницы меню NFF: значения вычисляются самим NFF. Простые переключатели и ползунки можно менять здесь после разрешения ниже; всё остальное (меню, кнопки, опции с действием) по-прежнему меняется в меню SkyUI NFF.",
+ "Zrcadlo stránky nabídky NFF: hodnoty vypočítává sám NFF. Jednoduché přepínače a posuvníky lze zde měnit po povolení níže; vše ostatní (nabídky, tlačítka, volby spouštějící akci) je třeba stále měnit v nabídce SkyUI od NFF.",
+ "NFF自身のメニューページのミラーです。値はNFF自身から算出されます。下で許可すると、単純なオン/オフスイッチとスライダーはここで変更できます。それ以外(メニュー、ボタン、動作を起こすオプション)は引き続きNFFのSkyUIメニューで変更してください。",
+ "NFF 自带菜单页的镜像：数值由 NFF 本身计算得出。在下方允许后，可在此修改简单的开关和滑块；其他内容（菜单、按钮、会触发动作的选项）仍需在 NFF 的 SkyUI 菜单中修改。"),
+"Allow changes from this menu (on/off switches and sliders that need no extra action)": (
+ "Änderungen aus diesem Menü erlauben (Ein/Aus-Schalter und Regler ohne Zusatzaktion)", "Autoriser les modifications depuis ce menu (interrupteurs et curseurs sans action supplémentaire)", "Permitir cambios desde este menú (interruptores y deslizadores sin acción adicional)", "Consenti le modifiche da questo menu (interruttori e cursori senza azione aggiuntiva)", "Zezwól na zmiany z tego menu (przełączniki i suwaki bez dodatkowej akcji)", "Разрешить изменения из этого меню (переключатели и ползунки без дополнительного действия)", "Povolit změny z této nabídky (přepínače a posuvníky bez další akce)", "このメニューからの変更を許可(追加動作が不要なオン/オフスイッチとスライダー)", "允许从此菜单修改（无需额外动作的开关和滑块）"),
+"Setting": ("Einstellung", "Réglage", "Ajuste", "Impostazione", "Ustawienie", "Параметр", "Nastavení", "設定", "设置"),
+"Value": ("Wert", "Valeur", "Valor", "Valore", "Wartość", "Значение", "Hodnota", "値", "值"),
+"Off": ("Aus", "Inactif", "Inactivo", "Inattivo", "Wył.", "Выкл.", "Vyp.", "オフ", "关"),
+"not set": ("nicht gesetzt", "non défini", "sin asignar", "non impostato", "nie ustawiono", "не задано", "nenastaveno", "未設定", "未设置"),
+"key ": ("Taste ", "touche ", "tecla ", "tasto ", "klawisz ", "клавиша ", "klávesa ", "キー ", "按键 "),
+"(NFF computes this one)": ("(NFF berechnet das selbst)", "(calculé par NFF)", "(NFF lo calcula)", "(lo calcola NFF)", "(oblicza NFF)", "(вычисляет NFF)", "(vypočítává NFF)", "(NFFが算出)", "（由 NFF 计算）"),
+"(shown by NFF's menu)": ("(von NFFs Menü angezeigt)", "(affiché par le menu de NFF)", "(lo muestra el menú de NFF)", "(mostrato dal menu di NFF)", "(pokazuje menu NFF)", "(показывает меню NFF)", "(zobrazuje nabídka NFF)", "(NFFのメニューが表示)", "（由 NFF 菜单显示）"),
+"(object)": ("(Objekt)", "(objet)", "(objeto)", "(oggetto)", "(obiekt)", "(объект)", "(objekt)", "(オブジェクト)", "（对象）"),
+"(depends on the game)": ("(hängt vom Spiel ab)", "(dépend du jeu)", "(depende del juego)", "(dipende dal gioco)", "(zależy od gry)", "(зависит от игры)", "(závisí na hře)", "(ゲームによる)", "（取决于游戏）"),
+"seconds": ("Sekunden", "secondes", "segundos", "secondi", "sekund", "сек.", "sekund", "秒", "秒"),
+"units": ("Einheiten", "unités", "unidades", "unità", "jednostek", "ед.", "jednotek", "ユニット", "单位"),
+"gold": ("Gold", "or", "oro", "oro", "złota", "золота", "zlata", "ゴールド", "金币"),
+"minutes": ("Minuten", "minutes", "minutos", "minuti", "minut", "мин.", "minut", "分", "分钟"),
+"hour(s)": ("Stunde(n)", "heure(s)", "hora(s)", "ora/e", "godz.", "ч.", "hod.", "時間", "小时"),
+"days": ("Tage", "jours", "días", "giorni", "dni", "дн.", "dní", "日", "天"),
+"Ability Scaling": ("Fähigkeitsskalierung", "Mise à l'échelle des capacités", "Escalado de habilidades", "Scalatura delle abilità", "Skalowanie zdolności", "Масштабирование способностей", "Škálování schopností", "アビリティのスケーリング", "能力缩放"),
+"Current Game Difficulty": ("Aktueller Spielschwierigkeitsgrad", "Difficulté actuelle du jeu", "Dificultad actual del juego", "Difficoltà attuale del gioco", "Aktualny poziom trudności", "Текущая сложность игры", "Aktuální obtížnost hry", "現在のゲーム難易度", "当前游戏难度"),
+"Player Damage Dealt (Multiplier)": ("Verursachter Spielerschaden (Multiplikator)", "Dégâts infligés par le joueur (multiplicateur)", "Daño infligido por el jugador (multiplicador)", "Danno inflitto dal giocatore (moltiplicatore)", "Obrażenia zadawane przez gracza (mnożnik)", "Наносимый игроком урон (множитель)", "Poškození způsobené hráčem (násobitel)", "プレイヤーが与えるダメージ(倍率)", "玩家造成的伤害（倍率）"),
+"Player Damage Received (Multiplier)": ("Erlittener Spielerschaden (Multiplikator)", "Dégâts subis par le joueur (multiplicateur)", "Daño recibido por el jugador (multiplicador)", "Danno subito dal giocatore (moltiplicatore)", "Obrażenia otrzymywane przez gracza (mnożnik)", "Получаемый игроком урон (множитель)", "Poškození přijaté hráčem (násobitel)", "プレイヤーが受けるダメージ(倍率)", "玩家受到的伤害（倍率）"),
+})
+
 # phrases the plugin builds into states, reasons and table cells: English part -> same order
 P = {
 "imported by NFF Bridge": ("von NFF Bridge importiert", "importé par NFF Bridge", "importado por NFF Bridge", "importato da NFF Bridge", "zaimportowany przez NFF Bridge", "импортирован NFF Bridge", "importován NFF Bridge", "NFF Bridgeがインポート済み", "已由 NFF Bridge 导入"),

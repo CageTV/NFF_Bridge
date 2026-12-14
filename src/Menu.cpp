@@ -70,6 +70,17 @@ namespace Menu
 			return std::vformat(Lang::T(a_english), std::make_format_args(a_args...));
 		}
 
+		// the logo at the top of the Overview page (Data/Interface/NFFBridge/NFF_Logo.png, 385 x 808); nothing is drawn when the file is missing
+		void Logo()
+		{
+			static ImTextureID tex = SKSEMenuFramework::LoadTexture("Data\\Interface\\NFFBridge\\NFF_Logo.png");
+			if (!tex) {
+				return;
+			}
+			Image(tex, ImVec2(76.0f, 160.0f));
+			Spacing();
+		}
+
 		// the language picker, shown at the end of the Overview page
 		void LanguagePicker()
 		{
@@ -105,6 +116,7 @@ namespace Menu
 		{
 			auto& cfg = Bridge::Cfg();
 			Lang::Ensure(cfg.language);
+			Logo();
 			LSeparatorText("NFF Bridge");
 			LTextWrapped("Hands every follower of any other mod to Nether's Follower Framework, so you no longer import them by hand. An actor must stay a follower for the delay "
 			            "below; people NFF already manages, animals, dragons and the ones on your exclude list are left alone.");

@@ -1,6 +1,6 @@
 # NFF Bridge
 
-An SKSE plugin for Skyrim that works with [Nether's Follower Framework](https://www.nexusmods.com/skyrimspecialedition/mods/55653) (NFF). Version 1.0.0.
+An SKSE plugin for Skyrim that works with [Nether's Follower Framework](https://www.nexusmods.com/skyrimspecialedition/mods/55653) (NFF). Version 1.0.1.
 
 It does three things:
 
@@ -46,9 +46,9 @@ An actor counts as one when its plugin is on `frameworkPlugins`, or when it fill
 
 ## Language
 
-The menu pages follow the language of Windows when a file for it is installed, or the language you pick in the **Language** box at the bottom of the Overview page (saved as `language` in `config.json`). Included: German, French, Spanish, Italian, Polish, Russian, Czech, Japanese and Chinese, as an optional "Menu language" step of the installer (or copy the files into `Data/SKSE/Plugins/NFFBridge/lang/`). The translations are machine-made; corrections are welcome. A missing text stays English. The four **NFF:** pages show NFF's own text from your NFF install and are not translated.
+The menu pages follow the language of Windows when a file for it is installed, or the language you pick in the **Language** box at the bottom of the Overview page (saved as `language` in `config.json`). Included: German, French, Spanish, Italian, Polish, Russian, Czech, Japanese and Chinese, as an optional "Menu language" step of the installer (or copy the files into `Data/SKSE/Plugins/NFFBridge/lang/`). The translations are machine-made; corrections are welcome. A missing text stays English. The four **NFF:** pages read NFF's own label files (`Data/Interface/Translations/nwsFollowerFramework_<language>.txt`, which NFF ships for German, French, Spanish, Italian, Polish, Russian, Czech and Japanese), so their labels follow the same language; for Chinese they stay English. The names in the left-hand list of the menu stay English.
 
-To add a language or correct one: copy `lang/_template.json` to `lang/<code>.json` (any code, for example `pt`), set `name`, and fill in `strings` (whole texts) and `phrases` (parts of the status texts). Japanese, Chinese, Korean and Russian need the matching font switched on in `Data/SKSE/Plugins/SKSEMenuFramework.ini`, section `[Fonts]` (`EnableJapanese`, `EnableChinese`, `EnableKorean`, `EnableCyrillic` = true); the page tells you when it is missing.
+To add a language or correct one: copy `lang/_template.json` to `lang/<code>.json` (any code, for example `pt`), set `name`, and fill in `strings` (whole texts) and `phrases` (parts of the status texts). Japanese, Chinese, Korean and Russian need the matching font switched on in `Data/SKSE/Plugins/SKSEMenuFramework.ini`, section `[Fonts]` (`EnableJapanese`, `EnableChinese`, `EnableKorean`, `EnableCyrillic` = true); Polish and Czech need `EnablePolish` = true for their accented letters; the page tells you when it is missing.
 
 ## The ignore token
 
@@ -70,6 +70,7 @@ The pages **NFF: Activity, NFF: Gameplay, NFF: Interaction and NFF: System** mir
 ## Files
 
 - `Data/SKSE/Plugins/NFFBridge.dll`
+- `Data/Interface/NFFBridge/NFF_Logo.png` (the logo on the Overview page)
 - `Data/SKSE/Plugins/NFFBridge/autotoken.json`, `mcm_table.json`, `lang/` (the optional translations and `_template.json`)
 - Created by the mod: `config.json`, `autotoken_user.json` in the same folder, and `NFFBridge.log` in the SKSE log folder (`Documents/My Games/Skyrim Special Edition/SKSE`).
 

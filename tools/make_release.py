@@ -2,7 +2,7 @@
 import os, sys, zipfile, hashlib, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.0.1"
 NEW = "E:/WorkSpace/ng-build/build/release/out/NFFBridge/NFFBridge.dll"
 OLD = os.path.join(ROOT, "plugin/build/release/NFFBridge.dll")
 FILES = [  # (source, path inside the zip)
@@ -16,6 +16,7 @@ FILES = [  # (source, path inside the zip)
     (os.path.join(ROOT, "work/mcm_table.json"), "core/SKSE/Plugins/NFFBridge/mcm_table.json"),
     (NEW, "new/SKSE/Plugins/NFFBridge.dll"),
     (OLD, "older/SKSE/Plugins/NFFBridge.dll"),
+    (os.path.join(ROOT, "package/NFF_Logo.png"), "core/Interface/NFFBridge/NFF_Logo.png"),
 ]
 for code in ["de", "fr", "es", "it", "pl", "ru", "cs", "ja", "zh"]:  # optional "Menu language" step; run tools/gen_lang.py first
     FILES.append((os.path.join(ROOT, f"lang-src/{code}.json"), f"lang-{code}/SKSE/Plugins/NFFBridge/lang/{code}.json"))
