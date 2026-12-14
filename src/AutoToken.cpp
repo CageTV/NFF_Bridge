@@ -159,6 +159,33 @@ namespace AutoToken
 			out << j.dump(2);
 		}
 
+		// A character that is already loaded keeps its own copy of the token: taking it off the base NPC does not reach it until the next start.
+		int StripLoaded(RE::TESNPC* npc, RE::TESBoundObject* obj)
+		{
+			auto* pl = RE::ProcessLists::GetSingleton();
+			if (!pl) {
+				return 0;
+			}
+			int n = 0;
+			for (auto* arr : { &pl->highActorHandles, &pl->middleHighActorHandles, &pl->middleLowActorHandles, &pl->lowActorHandles }) {
+				for (auto& h : *arr) {
+					auto  ptr = h.get();
+					auto* a = ptr.get();
+					if (!a || a->GetActorBase() != npc) {
+						continue;
+					}
+					const auto inv = a->GetInventoryCounts();
+					const auto it = inv.find(obj);
+					if (it == inv.end() || it->second <= 0) {
+						continue;
+					}
+					a->RemoveItem(obj, it->second, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+					++n;
+				}
+			}
+			return n;
+		}
+
 		void ApplyLater() { SKSE::GetTaskInterface()->AddTask([] { Apply(); }); }
 	}
 
@@ -189,7 +216,7 @@ namespace AutoToken
 			return;
 		}
 		const bool master = Bridge::Cfg().autoToken;
-		int        added = 0, removed = 0, there = 0;
+		int        added = 0, removed = 0, there = 0, stripped = 0;
 		for (auto& it : g_items) {
 			std::string why;
 			auto*       npc = Resolve(it, why);
@@ -215,13 +242,14 @@ namespace AutoToken
 			} else {
 				if (ours) {
 					npc->RemoveObjectFromContainer(obj, 1);
+					stripped += StripLoaded(npc, obj);
 					g_added.erase(fid);
 					++removed;
 				}
 				it.status = master ? "off (your choice)" : "off (the switch is off)";
 			}
 		}
-		SKSE::log::info("autotoken: {} entries, switch {}: token added to {}, taken away from {}, {} had it already", g_items.size(), master ? "on" : "off", added, removed, there);
+		SKSE::log::info("autotoken: {} entries, switch {}: token added to {}, taken away from {} (and off {} loaded character(s)), {} had it already", g_items.size(), master ? "on" : "off", added, removed, stripped, there);
 	}
 
 	void Reload()
