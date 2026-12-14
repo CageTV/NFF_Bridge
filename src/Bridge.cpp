@@ -137,8 +137,10 @@ namespace Bridge
 				return c;
 			}
 			std::string signal;
+			std::string basefile;
 			if (const auto* base = a->GetActorBase(); base && base->GetFile(0)) {
 				const auto file = std::string(base->GetFile(0)->GetFilename());
+				basefile = file;
 				if (g_cfg.frameworkPlugins.count(Lower(file))) {
 					signal = "its mod (" + file + ") is on the known list";
 				}
@@ -153,6 +155,11 @@ namespace Bridge
 						const auto* qf = d->quest->GetFile(0);
 						const std::string qfile = qf ? std::string(qf->GetFilename()) : std::string();
 						if (qfile.empty() || IsVanillaOrNff(qfile)) {
+							continue;
+						}
+						// a follower mod's own system: the quest comes from the same plugin that defines the NPC. Another mod's utility quest (Campfire's
+						// _Camp_FollowerQuest holds every vanilla follower, Jenassa included) is not a follower system of the actor's own.
+						if (Lower(qfile) != Lower(basefile)) {
 							continue;
 						}
 						const char*       eid = d->quest->GetFormEditorID();
@@ -402,7 +409,7 @@ namespace Bridge
 					continue;
 				}
 				// a follower that runs its own system and is not on the token list yet: learn it (opt-in); the token then keeps NFF and this watcher away from it
-				if (g_cfg.autoToken && g_cfg.autoLearn) {
+				if (g_cfg.autoToken && g_cfg.autoLearn && !(g_rule.importFac && a->IsInFaction(g_rule.importFac)) && !(g_rule.followerFac && a->IsInFaction(g_rule.followerFac))) {
 					if (const auto c = Classify(a); !c.why.empty()) {
 						AutoToken::Learn(a, c.why);
 					}
