@@ -33,7 +33,7 @@ namespace AutoToken
 	std::vector<Row> Rows();
 	void             SetOn(const std::string& plugin, std::uint32_t id, bool on);
 	void             Remove(const std::string& plugin, std::uint32_t id);
-	bool             Add(const std::string& plugin, std::uint32_t id, const std::string& name, const std::string& why);
+	bool             Add(const std::string& plugin, std::uint32_t id, const std::string& name, const std::string& why, bool reenable = true);  // reenable: an add of a row you switched off switches it on again (buttons yes, learning no)
 	bool             Learn(RE::Actor* a, const std::string& why);  // add the actor's base NPC (game thread)
 	void             NoteLook(RE::Actor* a);                       // remember the NPC under the crosshair (the menu hides it)
 	Look             LastLook();

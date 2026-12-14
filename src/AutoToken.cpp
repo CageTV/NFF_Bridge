@@ -303,14 +303,14 @@ namespace AutoToken
 		});
 	}
 
-	bool Add(const std::string& plugin, std::uint32_t id, const std::string& name, const std::string& why)
+	bool Add(const std::string& plugin, std::uint32_t id, const std::string& name, const std::string& why, bool reenable)
 	{
 		{
 			std::lock_guard lk(g_lock);
 			for (auto& o : g_items) {
 				if (Same(o, plugin, id)) {
-					if (!o.on) {
-						o.on = true;  // it was switched off: the add means switch it back on
+					if (!o.on && reenable) {
+						o.on = true;  // switched off, and you pressed an add button: that means switch it back on (learning never does this)
 						SaveUser();
 						ApplyLater();
 						return true;
@@ -343,7 +343,7 @@ namespace AutoToken
 			return false;
 		}
 		const std::string nm = npc->GetName() ? npc->GetName() : "";
-		if (!Add(plugin, id, nm, "learned in game: " + why)) {
+		if (!Add(plugin, id, nm, "learned in game: " + why, false)) {
 			return false;
 		}
 		SKSE::log::info("autotoken: learned {} [{}:{:06X}]: {}", nm, plugin, id, why);
