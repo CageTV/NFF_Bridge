@@ -2,7 +2,7 @@
 import os, sys, zipfile, hashlib, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.0.1"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.0.2"
 NEW = "E:/WorkSpace/ng-build/build/release/out/NFFBridge/NFFBridge.dll"
 OLD = os.path.join(ROOT, "plugin/build/release/NFFBridge.dll")
 FILES = [  # (source, path inside the zip)

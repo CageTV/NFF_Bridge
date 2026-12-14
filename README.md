@@ -1,6 +1,6 @@
 # NFF Bridge
 
-An SKSE plugin for Skyrim that works with [Nether's Follower Framework](https://www.nexusmods.com/skyrimspecialedition/mods/55653) (NFF). Version 1.0.1.
+An SKSE plugin for Skyrim that works with [Nether's Follower Framework](https://www.nexusmods.com/skyrimspecialedition/mods/55653) (NFF). Version 1.0.2.
 
 It does three things:
 
@@ -70,7 +70,7 @@ The pages **NFF: Activity, NFF: Gameplay, NFF: Interaction and NFF: System** mir
 ## Files
 
 - `Data/SKSE/Plugins/NFFBridge.dll`
-- `Data/Interface/NFFBridge/NFF_Logo.png` (the logo on the Overview page)
+- `Data/Interface/NFFBridge/NFF_Logo.png` (the logo, shown faintly behind the Overview page)
 - `Data/SKSE/Plugins/NFFBridge/autotoken.json`, `mcm_table.json`, `lang/` (the optional translations and `_template.json`)
 - Created by the mod: `config.json`, `autotoken_user.json` in the same folder, and `NFFBridge.log` in the SKSE log folder (`Documents/My Games/Skyrim Special Edition/SKSE`).
 

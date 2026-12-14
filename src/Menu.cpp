@@ -70,15 +70,27 @@ namespace Menu
 			return std::vformat(Lang::T(a_english), std::make_format_args(a_args...));
 		}
 
-		// the logo at the top of the Overview page (Data/Interface/NFFBridge/NFF_Logo.png, 385 x 808); nothing is drawn when the file is missing
+		// the logo as a faint background of the Overview page, centred in the page (Data/Interface/NFFBridge/NFF_Logo.png, 770 x 1616);
+		// drawn first, so the widgets that follow stay on top of it. Nothing is drawn when the file is missing.
 		void Logo()
 		{
 			static ImTextureID tex = SKSEMenuFramework::LoadTexture("Data\\Interface\\NFFBridge\\NFF_Logo.png");
 			if (!tex) {
 				return;
 			}
-			Image(tex, ImVec2(76.0f, 160.0f));
-			Spacing();
+			constexpr float kAspect = 770.0f / 1616.0f;
+			const ImVec2    pos = GetCursorScreenPos();
+			const ImVec2    avail = GetContentRegionAvail();
+			const float     areaH = std::max(avail.y, 200.0f);
+			float           h = areaH * 0.96f;
+			float           w = h * kAspect;
+			if (w > avail.x) {
+				w = avail.x;
+				h = w / kAspect;
+			}
+			const float x = pos.x + (avail.x - w) * 0.5f;
+			const float y = pos.y + (areaH - h) * 0.5f;
+			ImDrawListManager::AddImage(GetWindowDrawList(), tex, ImVec2(x, y), ImVec2(x + w, y + h), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 70));
 		}
 
 		// the language picker, shown at the end of the Overview page

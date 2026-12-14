@@ -46,7 +46,7 @@ namespace Mcm
 		std::unordered_map<std::string, std::vector<std::string>> g_arrays;
 		std::unordered_map<std::string, std::string> g_text;
 		std::unordered_map<std::string, json>        g_actions;  // option id -> plain toggle/slider action (tools/gen_mcm_actions.py)
-		std::atomic<bool>                            g_allowEdit{ false };
+		std::atomic<bool>                            g_allowEdit{ true };
 		std::string                                  g_editId;   // the slider being dragged (the ~1 s refresh must not snap it back)
 		float                                        g_editVal{ 0 };
 		std::mutex                                   g_lock;
@@ -648,6 +648,7 @@ namespace Mcm
 			}
 			TextWrapped("%s", Lang::T("Mirror of NFF's own menu page: the values are worked out from NFF itself. Plain on/off switches and sliders can be changed here once you allow it below; "
 			                         "everything else (menus, buttons, options that trigger an action) still has to be changed in NFF's SkyUI menu."));
+			g_allowEdit = Bridge::Cfg().mcmAllowEdit;  // the config is read after this page was registered, so take it here
 			bool allow = g_allowEdit.load();
 			if (Checkbox(Lang::T("Allow changes from this menu (on/off switches and sliders that need no extra action)"), &allow)) {
 				g_allowEdit = allow;
@@ -754,7 +755,6 @@ namespace Mcm
 			}
 		}
 		Lang::Ensure(Bridge::Cfg().language);
-		g_allowEdit = Bridge::Cfg().mcmAllowEdit;
 		LoadTranslation(Lang::Code());
 		g_loaded = true;
 		SKSE::log::info("NFF pages mirrored: {} pages, {} string arrays", g_pages.size(), g_arrays.size());
