@@ -8,6 +8,7 @@
 #include "Bridge.h"
 #include "Mcm.h"
 #include "AutoToken.h"
+#include "HomeGuard.h"
 
 #include <nlohmann/json.hpp>
 
@@ -90,6 +91,11 @@ namespace Bridge
 		g_cfg.restoreTraits = j.value("restoreTraits", true);
 		g_cfg.autoToken = j.value("autoToken", false);
 		g_cfg.autoLearn = j.value("autoLearn", false);
+		g_cfg.homeGuard = j.value("homeGuard", false);
+		g_cfg.homePreference = Lower(j.value("homePreference", std::string("newest")));
+		if (g_cfg.homePreference != "newest" && g_cfg.homePreference != "nff" && g_cfg.homePreference != "mhyh") {
+			g_cfg.homePreference = "newest";
+		}
 		g_cfg.language = j.value("language", std::string("auto"));
 		g_cfg.mcmAllowEdit = j.value("mcmAllowEdit", true);
 		g_cfg.frameworkPlugins = { "recorder follower base.esp", "lucien.esp", "annanpcs.esp", "inigo.esp" };
@@ -360,6 +366,7 @@ namespace Bridge
 		void Scan()
 		{
 			Mcm::Refresh();
+			HomeGuard::Tick();
 			if (!g_cfg.enabled) {
 				return;
 			}
@@ -508,6 +515,8 @@ namespace Bridge
 	j["restoreTraits"] = g_cfg.restoreTraits;
 	j["autoToken"] = g_cfg.autoToken;
 	j["autoLearn"] = g_cfg.autoLearn;
+	j["homeGuard"] = g_cfg.homeGuard;
+	j["homePreference"] = g_cfg.homePreference;
 	j["language"] = g_cfg.language;
 	j["mcmAllowEdit"] = g_cfg.mcmAllowEdit;
 	j["frameworkPlugins"] = g_cfg.frameworkPlugins;
@@ -555,6 +564,7 @@ namespace Bridge
 			!!g_rule.f212A1E, !!g_rule.noImport, !!g_rule.ignoreToken, !!g_rule.exclude, !!g_rule.dragon, !!g_rule.npcKw);
 		g_rule.ok = g_rule.controller && g_rule.importFac && g_rule.followerFac && g_rule.noImport;
 		AutoToken::Init(g_rule.ignoreToken);
+		HomeGuard::Init();
 		if (!g_rule.ok) {
 			SKSE::log::error("NFF's records were not found (another NFF version?): the watcher is not started");
 			return;

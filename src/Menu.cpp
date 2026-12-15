@@ -8,6 +8,7 @@
 #include "Menu.h"
 #include "Bridge.h"
 #include "AutoToken.h"
+#include "HomeGuard.h"
 #include "Mcm.h"
 #include "Lang.h"
 
@@ -152,6 +153,26 @@ namespace Menu
 					changed = true;
 				}
 				changed |= LCheckbox("   put their Aggression / Assistance / Confidence / Morality back after the import", &cfg.restoreTraits);
+			}
+			Spacing();
+			LSeparatorText("Homes: My Home Is Your Home and NFF");
+			if (!HomeGuard::Ready()) {
+				LTextDisabled("%s", Lang::T(HomeGuard::Status().c_str()));
+			} else {
+				LTextWrapped("Both mods send a dismissed follower home with a package of their own. A follower that has an NFF home base AND a My Home Is Your Home home gets two competing packages. "
+				            "With this on, one of the two homes is removed through that mod's own function.");
+				changed |= LCheckbox("Keep only one home per follower", &cfg.homeGuard);
+				if (cfg.homeGuard) {
+					const char* items[] = { Lang::T("The home that was set last"), Lang::T("NFF's home base"), Lang::T("My Home Is Your Home's home") };
+					const char* codes[] = { "newest", "nff", "mhyh" };
+					int         cur = cfg.homePreference == "nff" ? 1 : cfg.homePreference == "mhyh" ? 2 : 0;
+					SetNextItemWidth(320.0f);
+					if (ImGuiMCP::Combo(Lang::T("Home that stays"), &cur, items, 3)) {
+						cfg.homePreference = codes[cur];
+						changed = true;
+					}
+					LTextDisabled("%s", Lang::P(HomeGuard::Status()).c_str());
+				}
 			}
 			if (changed) {
 				Bridge::SaveConfig();

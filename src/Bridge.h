@@ -26,6 +26,8 @@ namespace Bridge
 		bool                  mcmAllowEdit = true;       // "Allow changes from this menu" on the NFF pages (kept between sessions)
 		std::string           language = "auto";        // language of the pages: auto = the Windows language, or a code (de, fr, es ...) with a lang/<code>.json
 		bool                  autoLearn = false;        // a follower spotted running its own system is added to your token list (needs autoToken)
+		bool                  homeGuard = false;        // keep ONE home for a follower that has both an NFF home base and a My Home Is Your Home home (opt-in)
+		std::string           homePreference = "newest";  // which home stays: newest = the one set last, nff = NFF's home base, mhyh = MHYH's home
 	};
 
 	// one follower seen near the player (for the menu page)

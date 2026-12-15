@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 # NFFBridge.dll for Skyrim VR and 1.6.1130 and older: CharmedBaryon's CommonLibSSE-NG through vcpkg, the same sources as the SE/AE build in ../ng.cmake.
-project(NFFBridge VERSION 1.0.2 LANGUAGES CXX)
+project(NFFBridge VERSION 1.0.4 LANGUAGES CXX)
 
 find_package(CommonLibSSE CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG QUIET)
@@ -13,6 +13,7 @@ add_commonlibsse_plugin(${PROJECT_NAME} NAME "NFFBridge" AUTHOR "CageTV" SOURCES
     ../src/Mcm.cpp
     ../src/AutoToken.cpp
     ../src/Lang.cpp
+    ../src/HomeGuard.cpp
 )
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
